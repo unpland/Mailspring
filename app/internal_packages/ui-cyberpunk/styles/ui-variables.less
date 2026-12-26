@@ -1,0 +1,173 @@
+// Every stylesheet in the app imports this file, so it holds variables only. Rules go in the files
+// index.less imports; mixins go in hud.less.
+@import 'base/ui-variables';
+
+//=============================== Palette ==============================//
+// Plain hex, so LESS color functions work on all of them.
+
+// Surfaces, darkest first. All near-black with a red tint.
+@cp-void: #070405;
+@cp-bg: #0c0708;
+@cp-panel: #130b0c;
+@cp-raised: #1c0f11;
+@cp-hover: #261315;
+
+// Red draws the interface: frames, labels, icons at rest.
+@cp-red: #ff5a50;
+@cp-red-mid: #b03a35;
+@cp-red-dim: #6b2523;
+@cp-red-line: #3b1819;
+
+// Cyan marks what is selected, focused or being typed in.
+@cp-cyan: #5ef6ff;
+@cp-cyan-mid: #2b9aa3;
+@cp-cyan-dim: #155259;
+@cp-cyan-fill: #0c2a2f;
+
+// Status, used sparingly.
+@cp-yellow: #f7e14b;
+@cp-amber: #ffb14a;
+@cp-green: #4fe08b;
+@cp-violet: #b79bff;
+
+// Reading text is a pale cyan-white; red is for labels only.
+@cp-text: #dcebec;
+@cp-text-muted: #9fb0b2;
+@cp-text-faint: #7f8d8f;
+// On solid red, cyan, yellow or green.
+@cp-on-bright: #0a0505;
+
+//================================ Type ================================//
+
+@cp-font-label: 'Rajdhani', 'Nylas-Pro', 'Helvetica', sans-serif;
+@cp-font-micro: 'Share Tech Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+@cp-font-reading: 'Nylas-Pro', 'Helvetica', sans-serif;
+
+@font-family-sans-serif: @cp-font-label;
+@font-family: @cp-font-label;
+@font-family-heading: @cp-font-label;
+
+// Rajdhani is small on its body, so everything sits a pixel larger than the default theme.
+@font-size-base: 15px;
+@font-weight-thin: 500;
+@font-weight-blond: 500;
+@font-weight-normal: 500;
+
+//================================ Shape ===============================//
+
+// The cut corner of .hud-panel() and .hud-button().
+@cp-cut: 10px;
+@cp-cut-small: 6px;
+
+@border-radius-base: 0;
+@border-radius-large: 0;
+@border-radius-small: 0;
+@component-border-radius: 0;
+
+//========================= Mailspring's variables =====================//
+
+@black: #000000;
+@white: #ffffff;
+@gray-base: #ffffff;
+@gray-darker: #e6dcdc;
+@gray-dark: #cfc4c4;
+@gray: #a89a9a;
+@gray-light: #857777;
+@gray-lighter: @cp-raised;
+
+@blue: @cp-cyan;
+@blue-dark: @cp-cyan-mid;
+@blue-light: @cp-cyan-mid;
+
+@accent-primary: @cp-cyan;
+@accent-primary-dark: @cp-cyan;
+@component-active-color: @cp-cyan;
+@component-active-bg: @cp-cyan-fill;
+
+@background-primary: @cp-panel;
+@background-off-primary: @cp-panel;
+@background-secondary: @cp-bg;
+@background-tertiary: @cp-red-dim;
+@background-gradient: linear-gradient(@cp-raised, @cp-raised);
+
+@border-color-primary: @cp-red-dim;
+@border-color-secondary: @cp-red-line;
+@border-color-tertiary: @cp-red-dim;
+@border-color-divider: @cp-red-line;
+
+@color-info: @cp-cyan;
+@color-success: @cp-green;
+@color-warning: @cp-amber;
+@color-error: @cp-red;
+@color-danger: @cp-red;
+
+@text-color: @cp-text;
+@text-color-subtle: @cp-text-muted;
+@text-color-very-subtle: @cp-text-faint;
+@text-color-inverse: @cp-on-bright;
+@text-color-inverse-subtle: fade(@cp-on-bright, 85%);
+@text-color-inverse-very-subtle: fade(@cp-on-bright, 70%);
+@text-color-heading: @cp-red;
+@text-color-selected: @cp-cyan;
+@text-color-link: @cp-cyan;
+@text-color-link-hover: #b4fbff;
+@text-color-link-active: #b4fbff;
+@text-color-search-match: @cp-yellow;
+@text-color-search-current-match: @cp-amber;
+
+@standard-shadow-color: rgba(0, 0, 0, 0.6);
+@shadow-border: 0 0 0 1px @cp-red-dim;
+@popover-shadow: 0 0 0 1px @cp-red-mid, 0 10px 30px rgba(0, 0, 0, 0.75);
+@modal-backdrop-color: fade(@cp-void, 78%);
+
+@btn-border-color: @cp-red-dim;
+@btn-default-bg-color: @cp-raised;
+@btn-default-text-color: @cp-red;
+@btn-icon-color: @cp-red-mid;
+@btn-action-bg-color: @cp-green;
+@btn-action-text-color: @cp-on-bright;
+@btn-emphasis-bg-color: @cp-red;
+@btn-emphasis-text-color: @cp-on-bright;
+@btn-danger-bg-color: @cp-red;
+@btn-danger-text-color: @cp-on-bright;
+
+@dropdown-default-bg-color: @cp-panel;
+@dropdown-default-text-color: @cp-text;
+@dropdown-default-border-color: @cp-red-mid;
+
+@input-bg: @cp-void;
+@input-bg-disabled: @cp-bg;
+@input-border-color: @cp-red-dim;
+@input-font-size: 15px;
+
+@toolbar-background-color: @cp-void;
+@panel-background-color: @cp-void;
+@source-list-bg: @cp-void;
+@source-list-active-bg: @cp-cyan-fill;
+@source-list-active-color: @cp-cyan;
+@source-list-inset-bg: @cp-void;
+@side-panel-bg: @cp-bg;
+
+@list-bg: @cp-bg;
+@list-border: @cp-red-line;
+@list-hover-bg: @cp-raised;
+@list-unread-bg: @cp-panel;
+@list-focused-bg: @cp-cyan-fill;
+@list-focused-color: @cp-text;
+@list-focused-border: @cp-cyan-dim;
+@list-selected-bg: @cp-cyan-fill;
+@list-selected-color: @cp-text;
+@list-selected-border: @cp-cyan-dim;
+
+@background-color-info: @cp-cyan-mid;
+@background-color-success: @cp-green;
+@background-color-warning: @cp-amber;
+@background-color-error: @cp-red;
+@background-color-pending: @cp-red-dim;
+
+@menu-item-color-hover: @cp-raised;
+@menu-item-color-selected: @cp-cyan;
+@menu-text-color-selected: @cp-on-bright;
+
+@open-tracking-color: @cp-violet;
+@link-tracking-color: @cp-amber;

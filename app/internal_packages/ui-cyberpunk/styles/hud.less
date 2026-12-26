@@ -1,0 +1,115 @@
+// Mixins for the skin's shapes and type. Emits no CSS, so any stylesheet can import it:
+//   @import 'ui-variables';
+//   @import 'hud';
+
+// A thin-lined panel with its bottom right corner cut off. Drawn as a border image, so it needs no
+// extra elements and holds its line on both 1x and 2x screens. The element's own background would
+// show behind the cut, so the fill goes through here instead.
+.hud-panel(@line: @cp-red-dim; @fill: @cp-panel; @cut: @cp-cut) {
+  @l: escape('@{line}');
+  @f: escape('@{fill}');
+  @c: unit(@cut);
+  @far: (60 - @c - 0.5);
+  @slice: (@c + 2);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M.5 .5H59.5V@{far}L@{far} 59.5H.5Z' fill='@{f}' stroke='@{l}'/></svg>")
+    @slice fill ~'/' unit(@slice, px) stretch;
+}
+
+// Its color alone, for a state of an element that already has .hud-panel().
+.hud-panel-active(@cut: @cp-cut) {
+  .hud-panel(@cp-cyan; @cp-cyan-fill; @cut);
+}
+
+// Button at rest, hovered and pressed.
+.hud-button(@line: @cp-red-dim; @fill: @cp-raised; @text: @cp-red) {
+  .hud-label();
+  .hud-panel(@line; @fill; @cp-cut-small);
+  color: @text;
+
+  img.content-mask {
+    background-color: @text;
+  }
+  &:hover {
+    .hud-button-lit();
+  }
+  &:active {
+    .hud-panel(@cp-cyan; @cp-cyan-dim; @cp-cut-small);
+  }
+}
+.hud-button-lit() {
+  .hud-panel(@cp-cyan; @cp-cyan-fill; @cp-cut-small);
+  color: @cp-cyan;
+
+  img.content-mask {
+    background-color: @cp-cyan;
+  }
+}
+
+// The one button on a screen that matters most.
+.hud-button-solid(@fill: @cp-red; @text: @cp-on-bright) {
+  .hud-label();
+  .hud-panel(@fill; @fill; @cp-cut-small);
+  color: @text;
+  font-weight: 700;
+
+  img.content-mask {
+    background-color: @text;
+  }
+  &:hover {
+    .hud-panel(@cp-cyan; @cp-cyan; @cp-cut-small);
+    color: @cp-on-bright;
+  }
+}
+
+// Condensed uppercase, for headings, buttons and section names.
+.hud-label() {
+  font-family: @cp-font-label;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Small technical text: counts, times, ids. Set a color with at least @cp-text-faint's contrast.
+.hud-micro() {
+  font-family: @cp-font-micro;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// A lit left edge, for the selected row of a list.
+.hud-selected-row() {
+  background: linear-gradient(to right, @cp-cyan-fill, fade(@cp-cyan-fill, 45%));
+  color: @cp-text;
+  box-shadow: inset 2px 0 0 @cp-cyan, inset 0 0 0 1px @cp-cyan-dim;
+}
+
+// Corner brackets around an element; takes over its ::after.
+.hud-brackets(@color: @cp-red-mid; @size: 8px) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    @h: linear-gradient(@color, @color);
+    background: @h left top / @size 1px, @h left top / 1px @size, @h right top / @size 1px,
+      @h right top / 1px @size, @h left bottom / @size 1px, @h left bottom / 1px @size,
+      @h right bottom / @size 1px, @h right bottom / 1px @size;
+    background-repeat: no-repeat;
+  }
+}
+
+// Replaces a bundled mask icon wherever the app draws it. `@path` is stroked on a 24px grid,
+// `@solid` filled. Color still comes from the element, so states keep working.
+.hud-icon(@file; @path; @solid: '') {
+  img.content-mask[src*='/@{file}@'] {
+    -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='square'><path d='@{path}'/><path d='@{solid}' fill='black' stroke='none'/></svg>")
+      center / contain no-repeat !important;
+  }
+}
