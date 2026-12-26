@@ -22,6 +22,7 @@ import proc from 'child_process';
 import { EventEmitter } from 'events';
 
 import { localized, initializeLocalization } from '../intl';
+import pkg from '../utils/package';
 import WindowManager from './window-manager';
 import FileListCache from './file-list-cache';
 import ConfigMigrator from './config-migrator';
@@ -29,7 +30,6 @@ import ApplicationMenu from './application-menu';
 import AutoUpdateManager from './autoupdate-manager';
 import SystemAccentWatcher from './system-accent-watcher';
 import SystemTrayManager from './system-tray-manager';
-import { DefaultClientHelper } from '../default-client-helper';
 import { developerToolsAvailable } from '../developer-tools';
 import MailspringProtocolHandler from './mailspring-protocol-handler';
 import ConfigPersistenceManager from './config-persistence-manager';
@@ -219,13 +219,6 @@ export default class Application extends EventEmitter {
     for (const pendingUrl of this._pendingUrls.splice(0)) {
       this.openUrl(pendingUrl);
     }
-
-    if (process.platform === 'linux') {
-      const helper = new DefaultClientHelper();
-      helper.registerForURLScheme('mailspring');
-    } else {
-      app.setAsDefaultProtocolClient('mailspring');
-    }
   }
 
   getMainWindow() {
@@ -314,7 +307,7 @@ export default class Application extends EventEmitter {
     if (!addedToDock && appPath.includes('/Applications/') && appPath.includes('.app/')) {
       const appBundlePath = appPath.split('.app/')[0];
       proc.exec(
-        `defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-type</key><string>file-tile</string><key>tile-data</key><dict><key>file-type</key><integer>41</integer><key>file-label</key><string>Mailspring</string><key>bundle-identifier</key><string>com.mailspring.mailspring</string><key>file-data</key><dict><key>_CFURLString</key><string>file://${appBundlePath}.app/</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>" && pkill "Dock"`
+        `defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-type</key><string>file-tile</string><key>tile-data</key><dict><key>file-type</key><integer>41</integer><key>file-label</key><string>${pkg.productName}</string><key>bundle-identifier</key><string>${pkg.macBundleId}</string><key>file-data</key><dict><key>_CFURLString</key><string>${url.pathToFileURL(`${appBundlePath}.app/`)}</string><key>_CFURLStringType</key><integer>15</integer></dict></dict></dict>" && pkill "Dock"`
       );
       this.config.set('addedToDock', true);
     }

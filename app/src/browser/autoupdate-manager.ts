@@ -124,10 +124,10 @@ export default class AutoUpdateManager extends EventEmitter {
     setInterval(this.checkAutomatically, 1000 * 60 * 30);
   }
 
-  // People pinned to an older build (eg: the last release for their OS version) turn this off.
-  // "Check for Updates" in the menu still checks and installs.
+  // Off unless turned on: the update server offers official Mailspring releases, not builds of
+  // this fork. The main process has no config schema, so an unset preference reads as undefined.
   checkAutomatically = () => {
-    if (this.config.get('core.updates.checkAutomatically') === false) {
+    if (this.config.get('core.updates.checkAutomatically') !== true) {
       return;
     }
     if ([UpdateAvailableState, UnsupportedState].includes(this.state)) {

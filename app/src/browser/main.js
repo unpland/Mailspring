@@ -37,18 +37,20 @@ const { app, session, protocol } = require('electron');
 const path = require('path');
 const { developerToolsAvailable } = require('../developer-tools');
 const { claimSingleInstance } = require('./single-instance');
+const { productName } = require('../../package.json');
 
 if (typeof process.setFdLimit === 'function') {
   process.setFdLimit(1024);
 }
 
 const setupConfigDir = args => {
-  let dirname = 'Mailspring';
+  // Named after our product so an official Mailspring install keeps its own data.
+  let dirname = productName;
   if (args.devMode) {
-    dirname = 'Mailspring-dev';
+    dirname = `${productName}-dev`;
   }
   if (args.specMode) {
-    dirname = 'Mailspring-spec';
+    dirname = `${productName}-spec`;
   }
 
   // Check if a custom config dir was provided via --config-dir-path
@@ -294,7 +296,7 @@ const start = () => {
   // StatusNotifierItem ID on Linux, causing their tray visibility settings
   // to be synchronized. See: https://github.com/electron/electron/issues/40936
   if (process.platform === 'linux') {
-    app.setName('Mailspring');
+    app.setName(productName);
   }
 
 

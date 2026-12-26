@@ -52,7 +52,7 @@ When working on plugin functionality, these are the primary files to understand:
 
 ## Testing Plugin Changes
 
-- Use `npm start` to run in dev mode (uses `Mailspring-dev` config directory)
+- Use `npm start` to run in dev mode (uses `Email App-dev` config directory)
 - Hot reload with `Ctrl+R` / `Cmd+R`
 - Access `$m` in dev console for `mailspring-exports`
-- User plugins go in `~/.config/Mailspring-dev/packages/` during development
+- User plugins go in `~/.config/Email App-dev/packages/` during development

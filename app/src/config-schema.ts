@@ -30,7 +30,8 @@ export default {
         properties: {
           checkAutomatically: {
             type: 'boolean',
-            default: true,
+            // The update server offers official Mailspring releases, not builds of this fork.
+            default: false,
             title: localized('Automatically check for updates'),
           },
         },
