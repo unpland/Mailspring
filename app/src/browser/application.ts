@@ -42,6 +42,7 @@ import { registerLocalAIIPCHandlers } from './local-ai-service';
 import { registerViewSessionIPCHandlers } from './view-sessions';
 import { guardAuxiliaryWindowNavigation } from './auxiliary-window-guard';
 import { onFromMailspringWindows, handleFromMailspringWindows } from './trusted-ipc';
+import { registerThemedDialogs } from './themed-dialog';
 import {
   handleWindowsToastXMLProtocolAction,
   registerNotificationIPCHandlers,
@@ -708,6 +709,8 @@ export default class Application extends EventEmitter {
           : false;
       }
     );
+
+    registerThemedDialogs(ipcMain, this.resourcePath);
 
     onFromMailspringWindows(ipcMain, 'encountered-theme-error', (event, { message, detail }) => {
       if (userResetTheme) return;
