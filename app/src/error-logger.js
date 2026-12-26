@@ -1,15 +1,9 @@
-var ErrorLogger, _, app;
+var ErrorLogger, _;
 
 let ipcRenderer = null;
 if (process.type === 'renderer') {
   ipcRenderer = require('electron').ipcRenderer;
-  app = require('@electron/remote').app;
-} else {
-  app = require('electron').app;
 }
-
-var appVersion = app.getVersion();
-var SentryErrorReporter = require('./error-logger-extensions/sentry-error-reporter');
 
 // A globally available ErrorLogger that can report errors to various
 // sources and enhance error functionality.
@@ -24,8 +18,8 @@ var SentryErrorReporter = require('./error-logger-extensions/sentry-error-report
 // You should almost always use `AppEnv.reportError` in the renderer
 // processes instead of manually accessing the `errorLogger`
 //
-// The errorLogger will report errors to a log file as well as to 3rd
-// party reporting services if enabled.
+// Nothing is sent off this computer: the crash and Sentry endpoints in the
+// codebase belong to official Mailspring, which doesn't support this fork.
 module.exports = ErrorLogger = (function () {
   function ErrorLogger(args) {
     this.reportError = this.reportError.bind(this);
@@ -39,13 +33,7 @@ module.exports = ErrorLogger = (function () {
 
     this._extendNativeConsole();
 
-    this.extensions = [
-      new SentryErrorReporter({
-        inSpecMode: args.inSpecMode,
-        inDevMode: args.inDevMode,
-        resourcePath: args.resourcePath,
-      }),
-    ];
+    this.extensions = [];
 
     if (this.inSpecMode) {
       return;
@@ -159,17 +147,8 @@ module.exports = ErrorLogger = (function () {
     if (process.type === 'renderer') {
       return;
     }
-    require('electron').crashReporter.start({
-      productName: 'Mailspring',
-      companyName: 'Mailspring',
-      submitURL: `https://id.getmailspring.com/report-crash?ver=${appVersion}&platform=${process.platform}`,
-      uploadToServer: true,
-      autoSubmit: true,
-      extra: {
-        ver: appVersion,
-        platform: process.platform,
-      },
-    });
+    // Dumps stay in the Crashpad folder of the app's data directory.
+    require('electron').crashReporter.start({ uploadToServer: false });
   };
 
   ErrorLogger.prototype._extendNativeConsole = function (args) {
