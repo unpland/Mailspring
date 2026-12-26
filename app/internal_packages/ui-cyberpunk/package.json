@@ -1,0 +1,12 @@
+{
+  "name": "ui-cyberpunk",
+  "displayName": "Cyberpunk",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "A game-interface skin: red wireframe panels, cyan selection, condensed type",
+  "license": "GPL-3.0",
+  "engines": {
+    "mailspring": "*"
+  },
+  "private": true
+}
