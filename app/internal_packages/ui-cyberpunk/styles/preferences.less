@@ -77,7 +77,7 @@
   color: @cp-cyan;
 }
 .text-select img.content-mask {
-  background-color: @cp-cyan-mid;
+  background-color: @cp-cyan;
 }
 
 // ============================
@@ -210,4 +210,15 @@
 .signature-preview,
 .signature-picture-thumb {
   border-radius: 0;
+}
+
+// ============================
+//  Accounts
+// ============================
+
+// Provider artwork is drawn on white tiles. Inverting darkens the tile, and turning the hue back
+// keeps each provider's own colors.
+.preferences-sidebar .item .icon img[src*='providers/'],
+.account-header img[src*='providers/'] {
+  filter: invert(0.92) hue-rotate(180deg);
 }

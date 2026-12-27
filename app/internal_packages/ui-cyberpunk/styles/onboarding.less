@@ -23,11 +23,6 @@
     letter-spacing: 0.05em;
   }
 
-  // Provider logos are drawn in dark strokes or full color; a plate keeps both readable.
-  .logo-container {
-    .hud-brackets(@cp-red-mid; 14px);
-  }
-
   .prompt,
   .message.empty {
     color: @cp-text-muted;
@@ -110,7 +105,9 @@
   }
   .provider-name {
     .hud-label();
-    font-size: 18px;
+    // Narrow enough for "Outlook.com / Hotmail" to stay on one line.
+    font-size: 16px;
+    letter-spacing: 0.02em;
     color: @cp-text;
   }
   .cloud-sync-note {
