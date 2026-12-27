@@ -201,10 +201,37 @@
       img {
         filter: invert(1) hue-rotate(180deg) brightness(0.92);
       }
+      // Reverses that filter over the photo and the portrait in tour-mail@2x.webp, which would
+      // otherwise look like negatives.
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity ease-in-out 350ms;
+        backdrop-filter: brightness(1.087) hue-rotate(180deg) invert(1);
+        clip-path: polygon(
+          42.71% 36.14%,
+          66.32% 36.14%,
+          66.32% 65.11%,
+          42.71% 65.11%,
+          42.71% 36.14%,
+          89.1% 16.02%,
+          91.74% 16.02%,
+          91.74% 20.34%,
+          89.1% 20.34%,
+          89.1% 16.02%
+        );
+      }
+      &:has(img.visible[src*='tour-mail'])::before {
+        opacity: 1;
+      }
       &::after {
         content: '';
         position: absolute;
         inset: 0;
+        z-index: 1;
         background: @cp-red;
         mix-blend-mode: soft-light;
         opacity: 0.45;
