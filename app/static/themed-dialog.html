@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src file: mailspring: data:; img-src data:"
+    />
+  </head>
+  <body>
+    <div class="backdrop">
+      <div class="dialog" role="alertdialog" aria-labelledby="message" aria-describedby="detail">
+        <div class="header"><span class="icon"></span><span class="title"></span></div>
+        <div class="content">
+          <div class="message" id="message"></div>
+          <div class="detail" id="detail"></div>
+          <label class="checkbox"><input type="checkbox" /><span></span></label>
+        </div>
+        <div class="buttons"></div>
+      </div>
+    </div>
+    <script>
+      function showMessageBox(options) {
+        const find = (selector) => document.querySelector(selector);
+        const fill = (selector, text) => {
+          find(selector).textContent = text || '';
+          find(selector).hidden = !text;
+        };
+        const labels = options.buttons && options.buttons.length ? options.buttons : ['OK'];
+        const defaultId = Math.min(Math.max(options.defaultId || 0, 0), labels.length - 1);
+
+        find('.dialog').classList.add('type-' + (options.type || 'none'));
+        fill('.title', options.title);
+        fill('.message', options.message);
+        fill('.detail', options.detail);
+        find('.checkbox').hidden = !options.checkboxLabel;
+        fill('.checkbox span', options.checkboxLabel);
+        find('.checkbox input').checked = !!options.checkboxChecked;
+
+        return new Promise((resolve) => {
+          const choose = (response) =>
+            resolve({ response, checkboxChecked: find('.checkbox input').checked });
+
+          const buttons = labels.map((label, idx) => {
+            const button = document.createElement('button');
+            button.textContent = label.replace(/&(.)/g, '$1');
+            button.classList.toggle('default', idx === defaultId);
+            button.classList.toggle('cancel', idx === options.cancelId);
+            button.addEventListener('click', () => choose(idx));
+            find('.buttons').appendChild(button);
+            return button;
+          });
+          buttons[defaultId].focus();
+
+          window.addEventListener('keydown', (event) => {
+            // Arrows follow the screen, where the first button is on the right.
+            const step = { ArrowLeft: 1, ArrowUp: 1, ArrowRight: -1, ArrowDown: -1 }[event.key];
+            if (event.key === 'Escape') choose(options.cancelId);
+            if (step) {
+              const next = buttons.indexOf(document.activeElement) + step;
+              buttons[(next + buttons.length) % buttons.length].focus();
+              event.preventDefault();
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

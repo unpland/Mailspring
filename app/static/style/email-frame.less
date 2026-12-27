@@ -141,6 +141,14 @@
   a:visited {
     color: color-mix(in srgb, @text-color-link, black 10%);
   }
+  // `:where()` keeps this as weak as the rules above, so the sender's own link colors still win.
+  :where(#inbox-html-wrapper.has-background) {
+    a,
+    a:hover,
+    a:visited {
+      color: @text-color-link-email-page;
+    }
+  }
   a img {
     border-bottom: 0;
   }
@@ -172,6 +180,7 @@
   search-match,
   .search-match {
     background: @text-color-search-match;
+    color: black;
     border-radius: @border-radius-base;
     box-shadow: 0 0.5px 0.5px rgba(0, 0, 0, 0.25);
     &.current-match {

@@ -1,0 +1,171 @@
+@import 'ui-variables';
+@import 'hud';
+
+.contact-list {
+  .list-item {
+    border-bottom-color: @cp-red-line;
+    background: @cp-bg;
+
+    &:hover {
+      background: @cp-raised;
+    }
+    &.selected,
+    &.focused {
+      .hud-selected-row();
+    }
+  }
+  .contact-list-name {
+    font-size: 16px;
+  }
+  .contact-list-avatar {
+    border-radius: 0;
+    font-weight: 700;
+    clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+    // Darkened so its white initials stay readable, with the hue kept as the edge.
+    filter: saturate(0.85) brightness(0.8);
+  }
+}
+
+.contact-detail-column {
+  .contact-hero {
+    .contact-profile-photo,
+    .contact-profile-photo .profile-photo {
+      border-radius: 0;
+    }
+    .contact-profile-photo {
+      .hud-brackets(@cp-red; 12px);
+
+      .profile-photo {
+        margin: 7px;
+        width: ~'calc(100% - 14px)';
+        height: ~'calc(100% - 14px)';
+        clip-path: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 0 100%);
+        filter: saturate(0.85) brightness(0.8);
+      }
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: @cp-cyan;
+    }
+    .contact-hero-subtitle {
+      font-size: 16px;
+    }
+  }
+
+  .contact-quick-action {
+    .hud-label();
+    font-size: 12px;
+    color: @cp-text-muted;
+
+    .contact-quick-action-icon {
+      .hud-panel(@cp-red-dim; @cp-raised; @cp-cut-small);
+      box-sizing: border-box;
+      color: @cp-red;
+    }
+    &:hover {
+      color: @cp-cyan;
+    }
+    &:hover .contact-quick-action-icon {
+      .hud-button-lit();
+    }
+  }
+
+  .contact-group-memberships .group-membership {
+    border-color: @cp-red-dim;
+    border-radius: 0;
+
+    svg {
+      color: @cp-red;
+    }
+    &:hover {
+      border-color: @cp-cyan;
+      background: @cp-cyan-fill;
+      color: @cp-cyan;
+    }
+  }
+
+  .contact-card {
+    .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+
+    h2 {
+      .hud-label();
+      font-size: 14px;
+      color: @cp-red;
+    }
+  }
+  .contact-detail-row {
+    .contact-detail-row-icon {
+      color: @cp-red-mid;
+    }
+    .type {
+      .hud-micro();
+    }
+  }
+  .contact-notes {
+    font-family: @cp-font-reading;
+    font-size: 14px;
+  }
+  .contact-origin {
+    .hud-micro();
+  }
+
+  .contact-edit-section-icon {
+    color: @cp-red-mid;
+  }
+  .contact-field {
+    .contact-field-label {
+      .hud-micro();
+      font-size: 10px;
+      background: @cp-panel;
+      color: @cp-red;
+    }
+    &:focus-within .contact-field-label {
+      color: @cp-cyan;
+    }
+    input,
+    select,
+    textarea {
+      border-radius: 0;
+      background: @cp-void;
+
+      &:focus {
+        box-shadow: none;
+        background: @cp-cyan-fill;
+      }
+    }
+    .menu .content-container {
+      border-radius: 0;
+    }
+  }
+  .contact-remove-button {
+    border-radius: 0;
+
+    &:hover {
+      background: transparent;
+      color: @cp-red;
+    }
+  }
+}
+
+.contacts-empty-state .message {
+  .hud-label();
+  font-size: 20px;
+  color: @cp-text-faint;
+}
+
+.contact-list-drop-target.dragging-files .vcf-drop-overlay {
+  border: 1px solid @cp-cyan;
+  background: fade(@cp-void, 88%);
+
+  .vcf-drop-overlay-label {
+    .hud-label();
+    color: @cp-cyan;
+  }
+}
+.found-in-mail-enabled-bar {
+  border-bottom-color: @cp-red-line;
+  background: @cp-raised;
+  color: @cp-text-muted;
+}

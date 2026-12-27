@@ -5,7 +5,8 @@ import { WHATS_NEW_RELEASE, WHATS_NEW_SEEN_KEY } from '../../whats-new/lib/relea
 export function activate() {
   WorkspaceStore.defineSheet('Main', { root: true }, { list: ['Center'] });
 
-  AppEnv.themes.forceBaseTheme();
+  // onboarding.less is drawn for the light theme; a theme that restyles it says so.
+  if (!AppEnv.themes.getActiveTheme().stylesOnboarding()) AppEnv.themes.forceBaseTheme();
 
   ComponentRegistry.register(OnboardingRoot, {
     location: WorkspaceStore.Location.Center,

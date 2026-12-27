@@ -27,6 +27,7 @@ export const LabelColorizer = {
 
   styles(label) {
     const styles: any = {
+      '--label-hue': label.hue(), // lets a theme build its own colors for the label
       color: LabelColorizer.color(label),
       backgroundColor: LabelColorizer.backgroundColor(label),
       boxShadow: `inset 0 0 1px hsl(${label.hue()}, 62%, 47%), inset 0 1px 1px rgba(255,255,255,0.5), 0 0.5px 0 rgba(255,255,255,0.5)`,

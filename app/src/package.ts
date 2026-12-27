@@ -112,6 +112,11 @@ export default class Package {
     return !!this.json.isDefault;
   }
 
+  /** Whether this theme restyles the welcome window, which otherwise stays in the light theme. */
+  stylesOnboarding() {
+    return !!this.json.stylesOnboarding;
+  }
+
   getStylesheetsPath() {
     return path.join(this.directory, 'styles');
   }
