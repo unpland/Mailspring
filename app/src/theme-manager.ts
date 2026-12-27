@@ -15,6 +15,7 @@ const SYSTEM_ACCENT_SOURCE_PATH = 'system-accent:dynamic';
 export const AUTOMATIC_THEME_NAME = 'ui-automatic';
 export const LIGHT_THEME_NAME = 'ui-light';
 export const DARK_THEME_NAME = 'ui-dark';
+const DEFAULT_THEME_NAME = 'ui-cyberpunk';
 
 /**
  * True when CSS `contrast-color()` picks white text for `color`, which accepts any CSS color
@@ -145,16 +146,14 @@ export default class ThemeManager {
     });
   }
 
-  // New users (no `core.theme` saved in config) default to automatic mode so
-  // the app follows their OS appearance. Existing users keep whatever they set.
-  // In spec/safe mode we fall back to the concrete light theme so headless
-  // test environments don't follow the auto-resolution path (which depends on
-  // packages like ui-dark/ui-automatic not being present in the spec fixtures).
+  // New users (no `core.theme` saved in config) get this fork's own theme. Existing users keep
+  // whatever they set. Spec and safe mode use the light theme, which every stylesheet and spec
+  // fixture is written against.
   private getConfiguredThemeName(): string {
     const configured = AppEnv.config.get(CONFIG_THEME_KEY);
     if (configured) return configured;
     if (this.safeMode || AppEnv.inSpecMode()) return LIGHT_THEME_NAME;
-    return AUTOMATIC_THEME_NAME;
+    return DEFAULT_THEME_NAME;
   }
 
   private isAutomaticModeSelected() {

@@ -14,9 +14,10 @@ describe('initialWindowBackground', () => {
     ).toBe('rgb(2, 2, 2)');
   });
 
-  it('is dark for ui-dark and white for other themes before their first load', () => {
+  it('is dark for ui-dark and the default theme, and white for others, before their first load', () => {
     expect(background({ 'core.theme': 'ui-dark' })).toBe('#161616');
     expect(background({ 'core.theme': 'ui-taiga' })).toBe('#fff');
+    expect(background({})).toBe('#130b0c');
   });
 });
 

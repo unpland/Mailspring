@@ -6,10 +6,11 @@ import type Config from '../config';
 const AUTOMATIC_THEME_NAME = 'ui-automatic';
 const LIGHT_THEME_NAME = 'ui-light';
 const DARK_THEME_NAME = 'ui-dark';
+const DEFAULT_THEME_NAME = 'ui-cyberpunk';
 
-// `@background-primary` in ui-dark, for the first launch. Other themes' colors are known once
-// they have loaded.
-const DEFAULT_BACKGROUNDS = { [DARK_THEME_NAME]: '#161616' };
+// `@background-primary` of the dark themes a first launch can start in. Other themes' colors are
+// known once they have loaded.
+const DEFAULT_BACKGROUNDS = { [DARK_THEME_NAME]: '#161616', [DEFAULT_THEME_NAME]: '#130b0c' };
 
 /**
  * The color a new window shows until its page renders. Themes define their colors in LESS, which
@@ -17,7 +18,7 @@ const DEFAULT_BACKGROUNDS = { [DARK_THEME_NAME]: '#161616' };
  * loaded.
  */
 export function initialWindowBackground(config: Pick<Config, 'get'>): string {
-  let theme = config.get('core.theme') || AUTOMATIC_THEME_NAME;
+  let theme = config.get('core.theme') || DEFAULT_THEME_NAME;
   if (theme === AUTOMATIC_THEME_NAME) {
     theme = nativeTheme.shouldUseDarkColors
       ? config.get('core.appearance.darkThemeName') || DARK_THEME_NAME
