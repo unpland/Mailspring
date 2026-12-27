@@ -1,16 +1,11 @@
 import { ipcRenderer } from 'electron';
-import fs from 'fs';
-import path from 'path';
 import { ThemedMenu, ThemedMenuItem } from './themed-menu';
 
 // A theme opts in by shipping this stylesheet, which styles static/themed-dialog.html.
 const DIALOG_STYLESHEET = 'system-dialog.less';
 
 function dialogStylesheetPath() {
-  const theme = AppEnv.themes && AppEnv.themes.getActiveTheme();
-  if (!theme) return null;
-  const stylesheet = path.join(theme.getStylesheetsPath(), DIALOG_STYLESHEET);
-  return fs.existsSync(stylesheet) ? stylesheet : null;
+  return AppEnv.themes ? AppEnv.themes.activeThemeStylesheetPath(DIALOG_STYLESHEET) : null;
 }
 
 // Electron takes an optional parent window first. Each dialog covers the window that asked for it.

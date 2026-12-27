@@ -12,6 +12,8 @@ icons are original. Fonts: Rajdhani and Share Tech Mono, SIL Open Font License (
   `.hud-icon()`, `.hud-backdrop()`.
 - `styles/controls.less`: buttons, fields, scrollbars and tags, shared by all screens.
 - `styles/icons.less`: replaces the app's mask icons.
+- `styles/identity-page.less`: the Mailspring ID web pages in the welcome window. The app adds it to
+  them itself, so it is not in `styles/index.less`.
 - One file per screen after that. Add new ones to `styles/index.less`.
 
 ## Rules of thumb

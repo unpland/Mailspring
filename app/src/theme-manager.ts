@@ -393,6 +393,17 @@ export default class ThemeManager {
     return null;
   }
 
+  /**
+   * The path of a stylesheet that themes may ship for something outside the app's own pages, such
+   * as message boxes, or null if the active theme doesn't.
+   */
+  activeThemeStylesheetPath(filename: string): string | null {
+    const theme = this.getActiveTheme();
+    if (!theme) return null;
+    const stylesheet = path.join(theme.getStylesheetsPath(), filename);
+    return fs.existsSync(stylesheet) ? stylesheet : null;
+  }
+
   cssContentsOfStylesheet(stylesheetPath) {
     const ext = path.extname(stylesheetPath);
 

@@ -1,0 +1,157 @@
+// Styles the Mailspring ID pages, which id.getmailspring.com serves into a webview in the welcome
+// window. Not part of index.less: shipping this file is what makes the app add it to those pages
+// (see onboarding/lib/page-authenticate.tsx).
+//
+// The pages have their own Content-Security-Policy, so this uses no image URLs, which rules out
+// .hud-panel() and .hud-button(). If the policy blocks the inlined fonts, the fallbacks apply.
+@import 'ui-variables';
+@import 'hud';
+
+.identity-face(@weight) {
+  @font-face {
+    font-family: 'Rajdhani';
+    font-weight: @weight;
+    src: data-uri('font/woff2;base64', '../fonts/rajdhani-latin-@{weight}-normal.woff2')
+      format('woff2');
+  }
+}
+.identity-face(500);
+.identity-face(600);
+
+.cut-corner(@cut: 10px) {
+  @inner: calc(~'100% - ' @cut);
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% @inner, @inner 100%, 0 100%);
+}
+
+.identity-page() {
+  // Drawn on the root, because the body can be shorter than the window.
+  background:
+    linear-gradient(to bottom, fade(@cp-red, 7%), transparent 260px),
+    linear-gradient(fade(@cp-red, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+    linear-gradient(to right, fade(@cp-red, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+    @cp-void;
+  color-scheme: dark;
+
+  body {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: @cp-text;
+    font-family: @cp-font-reading;
+  }
+
+  h1,
+  h2,
+  h3 {
+    .hud-label();
+    color: @cp-red;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  // The legal links carry an inline gray.
+  a,
+  a:visited,
+  form a {
+    color: @cp-cyan;
+  }
+  a:hover {
+    color: @cp-text;
+  }
+
+  .icons-background .icon,
+  form.main img {
+    // The art is light; this brings it to the skin's red, as in the tour.
+    filter: brightness(0) saturate(100%) invert(48%) sepia(68%) saturate(2100%) hue-rotate(330deg)
+      brightness(103%);
+  }
+
+  .group,
+  body.embedded form .group {
+    background: @cp-panel;
+    border: 1px solid @cp-red-dim;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  label {
+    color: @cp-red;
+    font-family: @cp-font-label;
+    font-weight: 500;
+  }
+  .group label:not(:last-child) {
+    border-bottom: 1px solid @cp-red-line;
+  }
+  .group label:focus-within {
+    color: @cp-cyan;
+  }
+  .field {
+    color: @cp-text;
+    caret-color: @cp-cyan;
+  }
+  .field::placeholder {
+    color: @cp-text-faint;
+  }
+  // Chromium paints saved logins with its own light background.
+  .field:-webkit-autofill {
+    -webkit-text-fill-color: @cp-text;
+    box-shadow: inset 0 0 0 40px @cp-panel;
+  }
+
+  button {
+    .hud-label();
+    .cut-corner();
+    background: @cp-red;
+    border: 0;
+    box-shadow: none;
+    color: @cp-on-bright;
+  }
+  button:hover,
+  button:focus,
+  button:active {
+    background: @cp-cyan;
+  }
+  button[type='button'] {
+    background: @cp-red-dim;
+    color: @cp-text;
+  }
+  button[type='button']:hover,
+  button[type='button']:focus {
+    background: @cp-cyan-dim;
+  }
+  button:disabled {
+    background: @cp-red-line;
+    color: @cp-text-muted;
+  }
+  // The spinner is a ring: a gradient, with a disc in the button's color over its middle.
+  button .loader {
+    background: linear-gradient(to right, @cp-text 10%, transparent 42%);
+  }
+  button .loader::before {
+    background: @cp-text;
+  }
+  button .loader::after {
+    background: @cp-red-line;
+  }
+
+  .error,
+  .error a,
+  .message-error {
+    color: @cp-red;
+  }
+  .success,
+  .message-flash {
+    color: @cp-cyan;
+  }
+  .message-error.bordered,
+  .message-flash.bordered {
+    background: @cp-panel;
+    border: 1px solid currentColor;
+    border-radius: 0;
+  }
+}
+
+// Beats the page's own rules, some of which are inline styles.
+html {
+  .identity-page() !important;
+}

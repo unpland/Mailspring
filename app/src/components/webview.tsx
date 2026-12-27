@@ -75,6 +75,8 @@ class InitialLoadingCover extends React.Component<
 
 type WebviewProps = {
   src?: string;
+  /** Added to every page the webview loads. */
+  css?: string;
   onDidFinishLoad?: (...args: any[]) => any;
 };
 type WebviewState = {
@@ -123,11 +125,15 @@ export default class Webview extends React.Component<WebviewProps, WebviewState>
       'did-finish-load': this._webviewDidFinishLoad,
       'did-frame-navigate': this._webviewDidFrameNavigate,
       'console-message': this._onConsoleMessage,
+      'dom-ready': this._webviewDomReady,
       'new-window': this._onNewWindow,
 
       // Workaround: When a webview changes pages, it's focus state seems to get out of
       // sync and the text insertion cursor disappears until you blur it and focus it again.
-      'did-navigate': () => webview.blur(),
+      'did-navigate': () => {
+        webview.blur();
+        this._hideUntilStyled(webview);
+      },
     };
     for (const event of Object.keys(listeners)) {
       webview.removeEventListener(event, listeners[event]);
@@ -155,6 +161,22 @@ export default class Webview extends React.Component<WebviewProps, WebviewState>
       shell.openExternal(e.message);
     }
     console.log('Guest page logged a message:', e.message);
+  };
+
+  // CSS can only be added once the page's DOM is ready, so the page stays hidden until then rather
+  // than flashing its own colors.
+  _hideUntilStyled(webview: Electron.WebviewTag) {
+    if (this.props.css) webview.style.opacity = '0';
+  }
+
+  _webviewDomReady = async () => {
+    if (!this._mounted || !this.props.css) return;
+    const webview = ReactDOM.findDOMNode(this.refs.webview) as Electron.WebviewTag;
+    try {
+      await webview.insertCSS(this.props.css);
+    } finally {
+      webview.style.opacity = '';
+    }
   };
 
   _webviewDidFrameNavigate = ({
