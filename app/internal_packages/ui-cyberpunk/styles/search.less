@@ -1,2 +1,69 @@
+// The toolbar's search field and its suggestions.
 @import 'ui-variables';
 @import 'hud';
+
+.search-field-states() {
+  border: 1px solid @cp-red-dim;
+  border-radius: 0;
+  background: @cp-void;
+  box-shadow: none;
+
+  .search-accessory {
+    opacity: 0.8;
+  }
+  &:hover {
+    border-color: @cp-red-mid;
+  }
+  &:focus-within {
+    border-color: @cp-cyan;
+    background: @cp-cyan-fill;
+    box-shadow: 0 0 0 1px @cp-cyan-dim;
+  }
+}
+
+body .sheet-toolbar .thread-search-bar,
+body .sheet-toolbar .event-search-bar,
+body .sheet-toolbar .contact-search-bar {
+  .search-field-states();
+}
+
+.thread-search-bar {
+  .tokenizing-contenteditable {
+    .layer-tokens .layer-token {
+      color: @cp-cyan;
+    }
+    .layer-text {
+      caret-color: @cp-cyan;
+    }
+  }
+
+  .suggestions {
+    .hud-panel(@cp-cyan-mid; @cp-panel);
+    margin-top: 4px;
+    padding: 5px 0;
+
+    .suggestion {
+      color: @cp-text-muted;
+
+      .suggestion-token {
+        .hud-label();
+        color: @cp-red;
+      }
+      &:hover:not(.selected) {
+        background: @cp-raised;
+      }
+      &.selected {
+        .hud-selected-row();
+
+        .suggestion-token {
+          color: @cp-cyan;
+        }
+      }
+    }
+    .footer {
+      background: transparent;
+      border-top: 1px solid @cp-red-line;
+      color: @cp-text-faint;
+    }
+  }
+}

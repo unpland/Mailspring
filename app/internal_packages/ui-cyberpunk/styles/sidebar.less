@@ -1,2 +1,129 @@
+// The mailbox list. Calendar, contacts and preferences sidebars share its rows and headings.
 @import 'ui-variables';
 @import 'hud';
+
+.account-sidebar {
+  background-color: @cp-void;
+}
+
+.outline-view {
+  margin-bottom: 10px;
+
+  .heading {
+    .hud-label();
+    padding: 12px 6px 6px 12px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: @cp-red-mid;
+
+    .text {
+      color: @cp-text-faint;
+    }
+    // The rule runs from the name to the column's edge.
+    &::after {
+      content: '';
+      flex: 1;
+      order: 10;
+      height: 5px;
+      margin-left: 10px;
+      border-bottom: 1px solid @cp-red-dim;
+      border-right: 1px solid @cp-red-dim;
+      align-self: center;
+      margin-top: -5px;
+    }
+    .add-item-button img {
+      background: @cp-red;
+    }
+    .add-item-button:hover img {
+      background: @cp-cyan;
+    }
+  }
+
+  .item-container.dropping,
+  .item.dropping {
+    background: @cp-cyan-fill;
+  }
+
+  .item {
+    .hud-label();
+    height: 28px;
+    margin: 1px 6px 1px 0;
+    padding-left: 7px;
+    padding-right: 8px;
+    border: 1px solid transparent;
+    color: @cp-red;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+
+    img.content-mask {
+      background-color: @cp-red;
+    }
+    .item-count-box {
+      margin-left: auto;
+      min-width: 18px;
+      padding: 0 5px;
+      color: @cp-text-muted;
+      box-shadow: inset 0 0 0 1px @cp-red-dim;
+    }
+    .item-count-box.alt-count {
+      color: @cp-red;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px @cp-red-mid;
+    }
+    .item-action-button {
+      border-radius: 0;
+      color: @cp-text-muted;
+    }
+
+    &:hover:not(.selected) {
+      background: @cp-raised;
+      color: @cp-red;
+    }
+
+    &.selected {
+      .hud-panel-active(@cp-cut-small);
+      color: @cp-cyan;
+
+      img.content-mask {
+        background-color: @cp-cyan;
+      }
+      .item-count-box,
+      .item-count-box.alt-count {
+        background: @cp-cyan;
+        color: @cp-on-bright;
+        box-shadow: none;
+      }
+      .item-action-button {
+        color: @cp-cyan;
+      }
+    }
+
+    &.editing .item-input {
+      text-transform: none;
+    }
+  }
+}
+
+.disclosure-triangle div {
+  border-left-color: @cp-red-mid;
+}
+.disclosure-triangle:hover div {
+  border-left-color: @cp-cyan;
+}
+
+.account-color-bar {
+  border-radius: 0;
+}
+
+.account-switcher {
+  top: 11px;
+}
+// Leaves the switcher clear of the first heading's rule.
+.account-sidebar .outline-view:first-child .heading {
+  padding-right: 32px;
+
+  span {
+    margin-right: 0;
+  }
+}
