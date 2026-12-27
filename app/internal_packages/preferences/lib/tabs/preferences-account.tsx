@@ -299,9 +299,7 @@ export class PreferencesAccount extends Component<
       case Account.SYNC_STATE_AUTH_FAILED:
         return this._authFailureMessage(account);
       case Account.SYNC_STATE_ERROR:
-        return localized(
-          `Mailspring encountered errors syncing this account. Crash reports have been sent to the Mailspring team and we'll work to fix these errors in the next release.`
-        );
+        return localized(`Mailspring encountered errors syncing this account.`);
       default:
         return localized(
           `Mailspring can't connect to %@ and will keep retrying. This usually means your computer is offline. If your internet connection is working, your mail provider may be having trouble.`,
