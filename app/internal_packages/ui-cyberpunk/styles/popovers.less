@@ -60,7 +60,9 @@
     border: 0;
     box-shadow: none;
     outline: none;
-    background: @cp-void;
+    // Leaves the popover's cut corner visible behind the field.
+    background: transparent;
+    padding-left: 12px;
   }
   &:focus-within {
     box-shadow: inset 0 0 0 1px @cp-cyan;
