@@ -82,21 +82,20 @@ describe('AutoUpdateManager', function () {
       spyOn(this.m, 'check');
     });
 
-    it('checks when the preference is on', function () {
+    it('checks when the preference is unset or on', function () {
+      this.m.checkAutomatically();
       this.checkAutomatically = true;
       this.m.checkAutomatically();
-      expect(this.m.check.calls.length).toEqual(1);
+      expect(this.m.check.calls.length).toEqual(2);
     });
 
-    it('does not check when the preference is unset or off', function () {
-      this.m.checkAutomatically();
+    it('does not check when the preference is off', function () {
       this.checkAutomatically = false;
       this.m.checkAutomatically();
       expect(this.m.check).not.toHaveBeenCalled();
     });
 
     it('does not check again once an update is ready to install', function () {
-      this.checkAutomatically = true;
       this.m.setState('update-available');
       this.m.checkAutomatically();
       expect(this.m.check).not.toHaveBeenCalled();

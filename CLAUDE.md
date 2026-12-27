@@ -226,6 +226,7 @@ smaller functions over commentary; a comment that restates the code should be de
 - Dev tools accessible via Menu > Developer > Toggle Developer Tools
 - In dev tools console, `$m` provides access to `mailspring-exports` for debugging
 - Dev mode data is stored separately (e.g., `~/.config/Email App-dev/` on Linux)
+- A packaged build uses the official Mailspring's profile (`app/src/browser/shared-profile.js`), so both share accounts and mail, and only one can run at a time. Never test against it: pass `--config-dir-path`. Settings the official app would misread, such as our theme, go under `fork.*`
 - The interface language is set in Preferences > General (`core.intl.language`) and read at launch, so relaunch to apply it. Arabic, Persian, Hebrew and Kurdish run right-to-left: the workspace gets `dir="rtl"` and every stylesheet goes through `rtlcss`
 
 ## Claude Hooks

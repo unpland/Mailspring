@@ -5,11 +5,9 @@ import fs from 'fs';
 import { localized } from './intl';
 import LessCompileCache from './compile-cache-less';
 import PackageManager from './package-manager';
+import { CONFIG_DARK_THEME_KEY, CONFIG_LIGHT_THEME_KEY, CONFIG_THEME_KEY } from './theme-config';
 
-const CONFIG_THEME_KEY = 'core.theme';
 const CONFIG_USE_SYSTEM_ACCENT_KEY = 'core.appearance.useSystemAccent';
-const CONFIG_LIGHT_THEME_KEY = 'core.appearance.lightThemeName';
-const CONFIG_DARK_THEME_KEY = 'core.appearance.darkThemeName';
 const CONFIG_WINDOW_BACKGROUNDS_KEY = 'core.appearance.windowBackgrounds';
 const SYSTEM_ACCENT_SOURCE_PATH = 'system-accent:dynamic';
 export const AUTOMATIC_THEME_NAME = 'ui-automatic';
@@ -146,8 +144,7 @@ export default class ThemeManager {
     });
   }
 
-  // New users (no `core.theme` saved in config) get this fork's own theme. Existing users keep
-  // whatever they set. Spec and safe mode use the light theme, which every stylesheet and spec
+  // Without a saved choice, people get this fork's own theme. Spec and safe mode use the light theme, which every stylesheet and spec
   // fixture is written against.
   private getConfiguredThemeName(): string {
     const configured = AppEnv.config.get(CONFIG_THEME_KEY);

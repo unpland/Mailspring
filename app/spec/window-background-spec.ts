@@ -8,15 +8,15 @@ describe('initialWindowBackground', () => {
     const windowBackgrounds = { 'ui-dark': 'rgb(1, 1, 1)', 'my.theme': 'rgb(2, 2, 2)' };
     expect(
       background({
-        'core.theme': 'my.theme',
+        'fork.theme': 'my.theme',
         'core.appearance.windowBackgrounds': windowBackgrounds,
       })
     ).toBe('rgb(2, 2, 2)');
   });
 
   it('is dark for ui-dark and the default theme, and white for others, before their first load', () => {
-    expect(background({ 'core.theme': 'ui-dark' })).toBe('#161616');
-    expect(background({ 'core.theme': 'ui-taiga' })).toBe('#fff');
+    expect(background({ 'fork.theme': 'ui-dark' })).toBe('#161616');
+    expect(background({ 'fork.theme': 'ui-taiga' })).toBe('#fff');
     expect(background({})).toBe('#130b0c');
   });
 });

@@ -27,12 +27,12 @@ describe('PreferencesAppearance', function () {
 
       expect(AppEnv.commands.dispatch).toHaveBeenCalledWith('navigation:split-mode-off');
       expect(restored().sort()).toEqual([
-        'core.appearance.darkThemeName',
-        'core.appearance.lightThemeName',
-        'core.theme',
         'core.workspace.interfaceZoom',
         'core.workspace.trayIconStyle',
         'core.workspace.traySystemTheme',
+        'fork.darkThemeName',
+        'fork.lightThemeName',
+        'fork.theme',
       ]);
     });
 

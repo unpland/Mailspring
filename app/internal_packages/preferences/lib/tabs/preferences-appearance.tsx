@@ -11,6 +11,11 @@ import React from 'react';
 import classnames from 'classnames';
 import { pathToFileURL } from 'url';
 import { isWaylandSession } from '../../../../src/browser/is-wayland';
+import {
+  CONFIG_DARK_THEME_KEY,
+  CONFIG_LIGHT_THEME_KEY,
+  CONFIG_THEME_KEY,
+} from '../../../../src/theme-config';
 import SystemTrayIconStore from '../../../system-tray/lib/system-tray-icon-store';
 import { ConfigLike } from '../types';
 import ThemePicker from './appearance/theme-picker';
@@ -19,9 +24,9 @@ import { confirm } from './confirm';
 
 // Restore Defaults leaves the accent color and Linux's window controls alone.
 const RESTORED_KEY_PATHS = [
-  'core.theme',
-  'core.appearance.lightThemeName',
-  'core.appearance.darkThemeName',
+  CONFIG_THEME_KEY,
+  CONFIG_LIGHT_THEME_KEY,
+  CONFIG_DARK_THEME_KEY,
   'core.workspace.interfaceZoom',
   'core.workspace.trayIconStyle',
   'core.workspace.traySystemTheme',

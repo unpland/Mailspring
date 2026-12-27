@@ -15,7 +15,7 @@ def account(i, name, mail, color):
     return dict(id=i, metadata=[], name=name, provider='imap', emailAddress=mail, settings=s, label=mail,
                 autoaddress=dict(type='bcc', value=''), aliases=[f'{name} <ops+{mail}>'], syncState='ok', authedAt=now, color=color, __cls='Account')
 tips = ['ActivityListButton','CalendarNavRailItem','GrammarCheckToggle','LinkTrackingButton','ModeToggle','OpenTrackingButton','SendLaterButton','SendRemindersComposerButton','SendRemindersPopoverButton','ThreadSearchBar','ToolbarSnooze','ViewsHomeNavRailItem']
-cfg = {'*': dict(env='production', core=dict(theme=theme, appearance=dict(useSystemAccent=False), workspace=dict(mode='split'), whatsNew=dict(seen='2.0'), tutorial=dict(seen=tips)),
+cfg = {'*': dict(env='production', fork=dict(theme=theme), core=dict(appearance=dict(useSystemAccent=False), workspace=dict(mode='split'), whatsNew=dict(seen='2.0'), tutorial=dict(seen=tips)),
     accounts=[account(*a) for a in ACC], accountsVersion=2)}
 json.dump(cfg, open(f'{prof}/config.json', 'w'), indent=1)
 os.makedirs(f'{prof}/templates', exist_ok=True)

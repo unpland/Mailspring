@@ -17,6 +17,10 @@ const UnsupportedState = 'unsupported';
 const ErrorState = 'error';
 const preferredChannel = 'stable';
 
+// The update server offers official Mailspring releases, not builds of this fork. A constant rather
+// than the `core.updates` preference, because the official app shares our settings.
+const CAN_UPDATE = false;
+
 export default class AutoUpdateManager extends EventEmitter {
   state = IdleState;
   version: string;
@@ -75,6 +79,10 @@ export default class AutoUpdateManager extends EventEmitter {
   };
 
   setupAutoUpdater() {
+    if (!CAN_UPDATE) {
+      this.setState(UnsupportedState);
+      return;
+    }
     if (process.platform === 'win32') {
       const Impl = require('./autoupdate-impl-win32').default;
       autoUpdater = new Impl();
@@ -124,10 +132,10 @@ export default class AutoUpdateManager extends EventEmitter {
     setInterval(this.checkAutomatically, 1000 * 60 * 30);
   }
 
-  // Off unless turned on: the update server offers official Mailspring releases, not builds of
-  // this fork. The main process has no config schema, so an unset preference reads as undefined.
+  // People pinned to an older build (eg: the last release for their OS version) turn this off.
+  // "Check for Updates" in the menu still checks and installs.
   checkAutomatically = () => {
-    if (this.config.get('core.updates.checkAutomatically') !== true) {
+    if (this.config.get('core.updates.checkAutomatically') === false) {
       return;
     }
     if ([UpdateAvailableState, UnsupportedState].includes(this.state)) {
@@ -167,6 +175,7 @@ export default class AutoUpdateManager extends EventEmitter {
   }
 
   check({ hidePopups }: { hidePopups?: boolean } = {}) {
+    if (!CAN_UPDATE) return;
     this.updateFeedURL();
     if (!hidePopups) {
       autoUpdater.once('update-not-available', this.onUpdateNotAvailable);

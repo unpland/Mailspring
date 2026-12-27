@@ -33,19 +33,32 @@ console.inspect = function consoleInspect(val) {
   console.log(util.inspect(val, true, 7, true));
 };
 
-const { app, session, protocol } = require('electron');
+const { app, dialog, session, protocol } = require('electron');
 const path = require('path');
 const { developerToolsAvailable } = require('../developer-tools');
 const { claimSingleInstance } = require('./single-instance');
+const {
+  SHARED_PROFILE_NAME,
+  databaseIsTooNew,
+  officialAppHasProfileOpen,
+} = require('./shared-profile');
 const { productName } = require('../../package.json');
 
 if (typeof process.setFdLimit === 'function') {
   process.setFdLimit(1024);
 }
 
+const usesSharedProfile = args => !args.configDirPath && !args.devMode && !args.specMode;
+
+const quitWithMessage = (message, detail) => {
+  app.whenReady().then(() => {
+    dialog.showMessageBoxSync({ type: 'info', message, detail, buttons: ['OK'] });
+    app.exit(1);
+  });
+};
+
 const setupConfigDir = args => {
-  // Named after our product so an official Mailspring install keeps its own data.
-  let dirname = productName;
+  let dirname = SHARED_PROFILE_NAME;
   if (args.devMode) {
     dirname = `${productName}-dev`;
   }
@@ -291,14 +304,6 @@ const start = () => {
     app.setAppUserModelId('com.squirrel.mailspring.mailspring');
   }
 
-  // Set the app name explicitly for Linux to ensure the system tray icon
-  // gets a unique ID. Without this, all Electron apps share the same
-  // StatusNotifierItem ID on Linux, causing their tray visibility settings
-  // to be synchronized. See: https://github.com/electron/electron/issues/40936
-  if (process.platform === 'linux') {
-    app.setName(productName);
-  }
-
 
   protocol.registerSchemesAsPrivileged([
     {
@@ -364,8 +369,15 @@ const start = () => {
 
   const options = parseCommandLine(process.argv);
   global.errorLogger = setupErrorLogger(options);
+  const sharesProfile = usesSharedProfile(options);
   const configDirPath = setupConfigDir(options);
   options.configDirPath = configDirPath;
+
+  // Saved passwords are encrypted with a keychain entry named after the app, so the shared profile
+  // needs the official name to read them. Other profiles keep ours, and never touch that entry.
+  // Linux also takes the system tray icon's ID from this name. Without one, all Electron apps share
+  // the same ID. See: https://github.com/electron/electron/issues/40936
+  app.setName(sharesProfile ? SHARED_PROFILE_NAME : productName);
 
   // On macOS, setLoginItemSettings doesn't support passing custom args, so we
   // detect login-item launches via wasOpenedAtLogin and start in background.
@@ -377,6 +389,14 @@ const start = () => {
   }
 
   if (!options.devMode) {
+    if (officialAppHasProfileOpen(configDirPath)) {
+      quitWithMessage(
+        'Mailspring is already open',
+        `${productName} and Mailspring share the same accounts and mail, so only one of them can be open at a time. Quit Mailspring, then open ${productName} again.`
+      );
+      return;
+    }
+
     const gotTheLock = claimSingleInstance(app, process.argv, argv => {
       global.application.handleLaunchOptions(parseCommandLine(argv));
     });
@@ -386,6 +406,14 @@ const start = () => {
       app.exit(1);
       return;
     }
+  }
+
+  if (databaseIsTooNew(configDirPath)) {
+    quitWithMessage(
+      `${productName} needs an update`,
+      `A newer version of Mailspring has upgraded your mail database. Your mail is safe, and Mailspring still opens it. Update ${productName} to use it here again.`
+    );
+    return;
   }
 
   setupCompileCache(configDirPath, options.devMode);

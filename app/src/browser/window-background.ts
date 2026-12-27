@@ -1,5 +1,6 @@
 import { nativeTheme } from 'electron';
 import type Config from '../config';
+import { CONFIG_DARK_THEME_KEY, CONFIG_LIGHT_THEME_KEY, CONFIG_THEME_KEY } from '../theme-config';
 
 // Mirrors the constants in theme-manager.ts, which is a renderer module and cannot be
 // imported from the main process.
@@ -18,11 +19,11 @@ const DEFAULT_BACKGROUNDS = { [DARK_THEME_NAME]: '#161616', [DEFAULT_THEME_NAME]
  * loaded.
  */
 export function initialWindowBackground(config: Pick<Config, 'get'>): string {
-  let theme = config.get('core.theme') || DEFAULT_THEME_NAME;
+  let theme = config.get(CONFIG_THEME_KEY) || DEFAULT_THEME_NAME;
   if (theme === AUTOMATIC_THEME_NAME) {
     theme = nativeTheme.shouldUseDarkColors
-      ? config.get('core.appearance.darkThemeName') || DARK_THEME_NAME
-      : config.get('core.appearance.lightThemeName') || LIGHT_THEME_NAME;
+      ? config.get(CONFIG_DARK_THEME_KEY) || DARK_THEME_NAME
+      : config.get(CONFIG_LIGHT_THEME_KEY) || LIGHT_THEME_NAME;
   }
   const saved = config.get('core.appearance.windowBackgrounds') || {};
   return saved[theme] || DEFAULT_BACKGROUNDS[theme] || '#fff';
