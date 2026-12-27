@@ -70,6 +70,28 @@ select {
   color-scheme: dark;
 }
 
+// The app's own arrow is 8px wide and thins out to a dot. Its size, position
+// and zoom are set inline.
+.text-select img.content-mask,
+.view-select img.content-mask {
+  width: 12px !important;
+  height: 8px !important;
+  zoom: 1 !important;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='black' stroke-width='2'><path d='M1.5 1.5L6 6L10.5 1.5'/></svg>")
+    center ~'/' contain no-repeat !important;
+}
+.view-select img.content-mask {
+  right: 10px !important;
+}
+.text-select {
+  select {
+    padding-right: 20px;
+  }
+  img.content-mask {
+    background-color: @cp-cyan;
+  }
+}
+
 // ============================
 //  Scrollbars
 // ============================

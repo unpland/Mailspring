@@ -16,6 +16,7 @@
   .legend .weekday {
     .hud-micro();
     color: @cp-text-faint;
+    opacity: 1;
   }
   .day-grid {
     .visible-range {
@@ -38,6 +39,16 @@
         opacity: 1;
       }
     }
+  }
+}
+// Core dims other months' days with opacity, which leaves them unreadable on black. This mix keeps
+// them at 4.5:1 or more on the visible range's fill too.
+.calendar-source-list .mini-month-view .day-grid .day:not(.today) {
+  opacity: 1;
+  color: mix(@cp-text-faint, @cp-text-muted);
+
+  &.cur-month {
+    color: #ffffff;
   }
 }
 .calendar-source-list .mini-month-view .day-grid .day.today {
@@ -161,7 +172,12 @@
 
   .month-view {
     .month-view-grid-container {
+      container: hud-month ~'/' inline-size;
       background: @cp-bg;
+    }
+    .month-view-day-number,
+    .month-view-overflow {
+      white-space: nowrap;
     }
     .month-view-day-cell.is-other-month {
       background: @cp-void;
@@ -257,6 +273,25 @@
       font-family: @cp-font-micro;
       font-size: 11.5px;
     }
+  }
+}
+
+// In narrow days the start time would leave no room for the event's name.
+@container hud-month (max-width: 800px) {
+  .mailspring-calendar .month-view .month-view-event .event-bar-time {
+    display: none;
+  }
+  .mailspring-calendar .month-view .month-view-event {
+    margin-left: 1px;
+    margin-right: 1px;
+    padding-right: 2px;
+  }
+  .mailspring-calendar .month-view .month-view-event .month-view-event-title {
+    text-overflow: clip;
+  }
+  .mailspring-calendar .month-view .month-view-overflow {
+    padding: 2px 0;
+    letter-spacing: 0;
   }
 }
 
