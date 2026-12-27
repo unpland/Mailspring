@@ -62,6 +62,12 @@
     }
   }
 
+  .empty-text {
+    padding: 2px @padding-small-horizontal 4px;
+    color: @text-color-very-subtle;
+    font-size: @font-size-small;
+  }
+
   .item-container {
     display: flex;
     &.dropping {
@@ -157,6 +163,13 @@
       &:hover {
         color: @text-color-subtle;
         background: fade(@text-color-subtle, 15%);
+      }
+    }
+
+    &.empty-categories {
+      opacity: 0.6;
+      &:hover {
+        opacity: 1;
       }
     }
 

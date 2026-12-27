@@ -3,6 +3,7 @@ import { MailboxPerspective } from 'mailspring-exports';
 export interface ISidebarItem {
   id: string;
   name: string;
+  className?: string;
   contextMenuLabel: string;
   count: number;
   iconName: string;
@@ -17,7 +18,7 @@ export interface ISidebarItem {
   onExportMbox?: () => void;
   onMarkAllAsRead?: (item: ISidebarItem) => void;
   onCreateChild?: (item, childName: string) => void;
-  onCollapseToggled: () => void;
+  onCollapseToggled: (item: ISidebarItem) => void;
   onDrop: (item, event) => void;
   shouldAcceptDrop: (item, event) => void;
   onSelect: (item) => void;
@@ -34,6 +35,7 @@ export interface ISidebarSection {
   iconName?: string;
   collapsed?: boolean;
   titleColor?: string;
+  emptyText?: string;
   onCollapseToggled?: () => void;
   onItemCreated?: (displayName) => void;
 }

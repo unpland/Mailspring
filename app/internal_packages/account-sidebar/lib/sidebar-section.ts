@@ -7,7 +7,9 @@
 import _ from 'underscore';
 import {
   Account,
+  Category,
   CategoryStore,
+  ThreadCountsStore,
   Label,
   ExtensionRegistry,
   RegExpUtils,
@@ -32,6 +34,84 @@ function toggleSectionCollapsed(section: ISidebarSection) {
     return;
   }
   SidebarActions.setKeyCollapsed(section.title, !isSectionCollapsed(section.title));
+}
+
+// A category only counts as empty once its mail has been scanned, so that mail which
+// hasn't synced yet is never tucked away. Gmail labels are filled in by the scan of All Mail.
+function isKnownEmpty(category: Category) {
+  const scannedFolder =
+    category instanceof Label ? CategoryStore.getAllMailCategory(category.accountId) : category;
+  return (
+    scannedFolder?.localStatus?.syncedMinUID === 1 &&
+    ThreadCountsStore.totalCountForCategoryId(category.id) === 0
+  );
+}
+
+const pathKey = (category: Category) =>
+  category.displayName.replace(RegExpUtils.subcategorySplitRegex(), '/');
+
+// The sync engine creates "Mailspring" on the server only to hold "Mailspring/Snoozed".
+function isSnoozedContainer(category: Category) {
+  const snoozed = CategoryStore.getCategoryByRole(category.accountId, 'snoozed');
+  return !!snoozed && snoozed.path.replace(/[/.\\][^/.\\]*$/, '') === category.path;
+}
+
+function partitionByContent(account: Account) {
+  const categories = CategoryStore.userCategories(account);
+  const withMail = categories.filter((cat) => !isKnownEmpty(cat));
+  const filled: Category[] = [];
+  const empty: Category[] = [];
+
+  for (const cat of categories) {
+    const isParentOfMail = withMail.some((c) => pathKey(c).startsWith(`${pathKey(cat)}/`));
+    if (withMail.includes(cat) || isParentOfMail) {
+      filled.push(cat);
+    } else if (!isSnoozedContainer(cat)) {
+      empty.push(cat);
+    }
+  }
+  return { filled, empty };
+}
+
+function itemTreeForCategories(categories: Category[]) {
+  // Compute hierarchy for user categories using known "path" separators
+  // NOTE: This code uses the fact that userCategoryItems is a sorted set, eg:
+  //
+  // Inbox
+  // Inbox.FolderA
+  // Inbox.FolderA.FolderB
+  // Inbox.FolderB
+  //
+  const items: ISidebarItem[] = [];
+  const seenItems: { [key: string]: ISidebarItem } = {};
+  for (const category of categories) {
+    // https://regex101.com/r/jK8cC2/1
+    let item: ISidebarItem = null;
+    const re = RegExpUtils.subcategorySplitRegex();
+    const itemKey = category.displayName.replace(re, '/');
+
+    let parent = null;
+    let parentKey: string = null;
+    const parentComponents = itemKey.split('/');
+    for (let i = parentComponents.length; i >= 1; i--) {
+      parentKey = parentComponents.slice(0, i).join('/');
+      parent = seenItems[parentKey];
+      if (parent) {
+        break;
+      }
+    }
+
+    if (parent) {
+      const itemDisplayName = category.displayName.substr(parentKey.length + 1);
+      item = SidebarItem.forCategories([category], { name: itemDisplayName });
+      parent.children.push(item);
+    } else {
+      item = SidebarItem.forCategories([category]);
+      items.push(item);
+    }
+    seenItems[itemKey] = item;
+  }
+  return items;
 }
 
 class SidebarSection {
@@ -178,48 +258,18 @@ class SidebarSection {
     if (!account) {
       return;
     }
-    // Compute hierarchy for user categories using known "path" separators
-    // NOTE: This code uses the fact that userCategoryItems is a sorted set, eg:
-    //
-    // Inbox
-    // Inbox.FolderA
-    // Inbox.FolderA.FolderB
-    // Inbox.FolderB
-    //
-    const items: ISidebarItem[] = [];
-    const seenItems: { [key: string]: ISidebarItem } = {};
-    for (const category of CategoryStore.userCategories(account)) {
-      // https://regex101.com/r/jK8cC2/1
-      let item: ISidebarItem = null;
-      const re = RegExpUtils.subcategorySplitRegex();
-      const itemKey = category.displayName.replace(re, '/');
-
-      let parent = null;
-      let parentKey: string = null;
-      const parentComponents = itemKey.split('/');
-      for (let i = parentComponents.length; i >= 1; i--) {
-        parentKey = parentComponents.slice(0, i).join('/');
-        parent = seenItems[parentKey];
-        if (parent) {
-          break;
-        }
-      }
-
-      if (parent) {
-        const itemDisplayName = category.displayName.substr(parentKey.length + 1);
-        item = SidebarItem.forCategories([category], { name: itemDisplayName });
-        parent.children.push(item);
-      } else {
-        item = SidebarItem.forCategories([category]);
-        items.push(item);
-      }
-      seenItems[itemKey] = item;
+    const { filled, empty } = partitionByContent(account);
+    const items = itemTreeForCategories(filled);
+    const isLabels = CategoryStore.getInboxCategory(account) instanceof Label;
+    if (empty.length > 0) {
+      items.push(
+        SidebarItem.forEmptyCategories(account.id, itemTreeForCategories(empty), isLabels)
+      );
     }
 
-    const inbox = CategoryStore.getInboxCategory(account);
     let iconName = null;
 
-    if (inbox && inbox.constructor === Label) {
+    if (isLabels) {
       if (title == null) {
         title = localized('Labels');
       }
@@ -242,6 +292,7 @@ class SidebarSection {
       items,
       collapsed,
       titleColor,
+      emptyText: isLabels ? localized('No labels yet') : localized('No folders yet'),
       onCollapseToggled,
       onItemCreated(displayName: string) {
         createCategory(account.id, displayName);

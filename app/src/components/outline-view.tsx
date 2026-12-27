@@ -43,6 +43,7 @@ interface OutlineViewProps {
   iconName?: string;
   collapsed?: boolean;
   titleColor?: string;
+  emptyText?: string;
   onCollapseToggled?: (props: OutlineViewProps) => void;
   onItemCreated?: (displayName) => void;
   onReorderItem?: (item: IOutlineViewItem, startIdx: number, endIdx: number) => void;
@@ -77,6 +78,7 @@ interface OutlineViewState {
  * @param {boolean} props.collapsed - Whether the OutlineView is collapsed or
  * not
  * @param {string} props.titleColor - Colored bar that is displayed to highlight the title
+ * @param {string} props.emptyText - Shown in place of the rows when there are none
  * @param {props.onItemCreated} props.onItemCreated
  * @param {props.onCollapseToggled} props.onCollapseToggled
  * @param {props.onReorderItem} props.onReorderItem
@@ -382,6 +384,9 @@ export class OutlineView extends Component<OutlineViewProps, OutlineViewState> {
     }
 
     const showInput = allowCreate && this.state.showCreateInput;
+    if (this.props.emptyText && this.props.items.length === 0 && !showInput) {
+      return <div className="empty-text">{this.props.emptyText}</div>;
+    }
     return (
       <div role="tree" aria-label={this.props.title} onKeyDown={this._onTreeKeyDown}>
         {showInput ? this._renderCreateInput() : null}
