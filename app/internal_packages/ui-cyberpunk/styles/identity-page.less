@@ -3,7 +3,8 @@
 // (see onboarding/lib/page-authenticate.tsx).
 //
 // The pages have their own Content-Security-Policy, so this uses no image URLs, which rules out
-// .hud-panel() and .hud-button(). If the policy blocks the inlined fonts, the fallbacks apply.
+// .hud-panel() and .hud-button(). It refuses the inlined fonts too, so the Webview component adds
+// them another way.
 @import 'ui-variables';
 @import 'hud';
 
@@ -39,6 +40,16 @@
     border-radius: 0;
     color: @cp-text;
     font-family: @cp-font-reading;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: @cp-void;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: @cp-red-dim;
   }
 
   h1,
@@ -81,6 +92,10 @@
   }
   .group label:not(:last-child) {
     border-bottom: 1px solid @cp-red-line;
+  }
+  .group:focus-within,
+  body.embedded form .group:focus-within {
+    border-color: @cp-cyan;
   }
   .group label:focus-within {
     color: @cp-cyan;

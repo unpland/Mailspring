@@ -73,9 +73,24 @@ class InitialLoadingCover extends React.Component<
   }
 }
 
+// A page's Content-Security-Policy can refuse the data: fonts in our CSS, but it doesn't apply to
+// fonts built from bytes, so this script adds them that way. LESS's data-uri() writes the
+// declarations this reads.
+function scriptAddingInlineFonts(css: string) {
+  const fonts = (css.match(/@font-face\s*{[^}]*}/g) || []).map((rule) => ({
+    family: /font-family:\s*['"]?([^'";]+)/.exec(rule)?.[1],
+    weight: /font-weight:\s*(\w+)/.exec(rule)?.[1] || 'normal',
+    base64: /url\(['"]?data:[^,]*;base64,([^'")]+)/.exec(rule)?.[1],
+  }));
+  return `for (const { family, weight, base64 } of ${JSON.stringify(fonts)}) {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    document.fonts.add(new FontFace(family, bytes, { weight }));
+  }`;
+}
+
 type WebviewProps = {
   src?: string;
-  /** Added to every page the webview loads. */
+  /** Added to every page the webview loads, with any fonts it inlines as data: URLs. */
   css?: string;
   onDidFinishLoad?: (...args: any[]) => any;
 };
@@ -174,6 +189,7 @@ export default class Webview extends React.Component<WebviewProps, WebviewState>
     const webview = ReactDOM.findDOMNode(this.refs.webview) as Electron.WebviewTag;
     try {
       await webview.insertCSS(this.props.css);
+      await webview.executeJavaScript(scriptAddingInlineFonts(this.props.css));
     } finally {
       webview.style.opacity = '';
     }
