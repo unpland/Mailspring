@@ -1,0 +1,359 @@
+@import 'ui-variables';
+@import 'hud';
+
+// ============================
+//  Mini month and calendar list
+// ============================
+
+.mini-month-view {
+  border-color: @cp-red-dim;
+
+  .header .month-title {
+    .hud-label();
+    font-size: 15px;
+    color: @cp-red;
+  }
+  .legend .weekday {
+    .hud-micro();
+    color: @cp-text-faint;
+  }
+  .day-grid {
+    .visible-range {
+      border-radius: 0;
+      background: @cp-cyan-fill;
+      box-shadow: inset 2px 0 0 @cp-cyan, inset 0 0 0 1px @cp-cyan-dim;
+    }
+    .day {
+      border-radius: 0;
+      font-family: @cp-font-micro;
+      font-size: 12px;
+      font-weight: 400;
+
+      &:hover {
+        box-shadow: inset 0 0 0 1px @cp-cyan-mid;
+      }
+      &.today {
+        background: @cp-cyan;
+        color: @cp-on-bright;
+        opacity: 1;
+      }
+    }
+  }
+}
+.calendar-source-list .mini-month-view .day-grid .day.today {
+  &,
+  &.cur-day:not(:hover) {
+    background: @cp-cyan;
+    color: @cp-on-bright;
+  }
+}
+.calendar-source-list {
+  .calendar-source-list-wrap .heading {
+    color: @cp-text-faint;
+  }
+  .colored-checkbox,
+  .colored-checkbox .bg-color {
+    border-radius: 0;
+  }
+  .colored-checkbox {
+    width: 11px;
+    height: 11px;
+    box-shadow: inset 0 0 0 1px @cp-red-mid;
+  }
+}
+
+// ============================
+//  Grid
+// ============================
+
+.mailspring-calendar {
+  --grid-line: @cp-red-line;
+  background: @cp-bg;
+
+  .calendar-title {
+    .hud-label();
+    background: @cp-bg;
+    font-size: 21px;
+    color: @cp-red;
+  }
+  .weekday-header {
+    .hud-label();
+    font-size: 13px;
+    color: @cp-text-muted;
+
+    .weekday-header-date {
+      font-family: @cp-font-micro;
+      font-size: 13px;
+    }
+    &.is-today {
+      color: @cp-cyan;
+      box-shadow: inset 0 -2px 0 @cp-cyan;
+      background: linear-gradient(to top, @cp-cyan-fill, transparent);
+    }
+  }
+
+  .week-view {
+    .week-header,
+    .date-label-legend,
+    .event-grid-legend {
+      background: @cp-bg;
+    }
+    .event-grid-wrap {
+      background: @cp-bg;
+      box-shadow: none;
+    }
+    .legend-text {
+      .hud-micro();
+      font-size: 10px;
+      color: @cp-text-faint;
+    }
+    .event-column.weekend {
+      background: fade(@cp-red, 3%);
+    }
+    .event-grid-bg-wrap .cursor {
+      background: fade(@cp-cyan, 10%);
+    }
+  }
+
+  .calendar-event,
+  .month-view .month-view-event {
+    border-radius: 0;
+    // The calendar's color outlines the block; its fill is the inline 15% tint.
+    box-shadow: inset 0 0 0 1px ~'color-mix(in srgb, var(--event-band-color) 45%, transparent)';
+
+    &:before {
+      width: 3px;
+      border-radius: 0;
+    }
+    &.selected {
+      box-shadow: 0 0 0 1px @cp-cyan;
+    }
+    &.awaiting-response,
+    &.cancelled {
+      box-shadow: none;
+    }
+    .event-bar-time,
+    .event-bar-end-time {
+      font-family: @cp-font-micro;
+      opacity: 0.85;
+    }
+  }
+  .calendar-event {
+    .default-header {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .event-details {
+      font-family: @cp-font-micro;
+      opacity: 0.9;
+    }
+    &.drag-preview .drag-preview-time-tooltip {
+      .hud-micro();
+      border: 1px solid @cp-cyan;
+      border-radius: 0;
+      background: @cp-cyan-fill;
+      color: @cp-cyan;
+    }
+  }
+  .calendar-event.vertical:not(.selected):not(.drag-preview) {
+    clip-path: polygon(0 0, 100% 0, 100% ~'calc(100% - 7px)', ~'calc(100% - 7px)' 100%, 0 100%);
+  }
+
+  .month-view {
+    .month-view-grid-container {
+      background: @cp-bg;
+    }
+    .month-view-day-cell.is-other-month {
+      background: @cp-void;
+    }
+    .month-view-day-number {
+      border-radius: 0;
+      font-family: @cp-font-micro;
+      font-size: 13px;
+      font-weight: 400;
+
+      &:hover {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px @cp-cyan-mid;
+        color: @cp-cyan;
+      }
+    }
+    .month-view-day-cell.is-today {
+      box-shadow: inset 0 0 0 1px @cp-cyan-mid;
+
+      .month-view-day-number.is-today {
+        background: @cp-cyan;
+        color: @cp-on-bright;
+      }
+    }
+    .month-view-overflow {
+      .hud-micro();
+      color: @cp-text-muted;
+
+      &:hover {
+        color: @cp-cyan;
+      }
+    }
+  }
+
+  .current-time-indicator {
+    border-top-color: @cp-cyan-dim;
+
+    .current-time-today {
+      background: @cp-cyan;
+    }
+  }
+  .week-view .legend-text.current-time-label {
+    border-radius: 0;
+    background: @cp-cyan;
+    color: @cp-on-bright;
+  }
+
+  .calendar-empty-state-title {
+    .hud-label();
+    color: @cp-red;
+  }
+
+  // ============================
+  //  Agenda
+  // ============================
+
+  .agenda-panel {
+    .agenda-day-header {
+      .hud-label();
+      font-size: 13px;
+      color: @cp-red;
+    }
+    .agenda-event {
+      border-radius: 0;
+
+      &:hover {
+        background: @cp-raised;
+      }
+      &:focus {
+        box-shadow: inset 0 0 0 1px @cp-cyan-mid;
+      }
+      &.selected {
+        .hud-selected-row();
+
+        .agenda-event-title {
+          color: @cp-cyan;
+        }
+        .agenda-event-time,
+        .agenda-event-duration {
+          color: @cp-text-muted;
+        }
+      }
+    }
+    .agenda-event-color-bar {
+      width: 3px;
+      border-radius: 0;
+    }
+    .agenda-event-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .agenda-event-time {
+      font-family: @cp-font-micro;
+      font-size: 11.5px;
+    }
+  }
+}
+
+.scroll-back-pill {
+  .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut-small);
+  color: @cp-cyan;
+}
+
+.event-search-bar .suggestions {
+  border: 1px solid @cp-cyan-mid;
+  background: @cp-panel;
+
+  .suggestion {
+    .suggestion-calendar-dot {
+      border-radius: 0;
+    }
+    &.selected {
+      .hud-selected-row();
+
+      .suggestion-title {
+        color: @cp-cyan;
+      }
+      .suggestion-time,
+      .suggestion-location {
+        color: @cp-text-muted;
+      }
+    }
+    &:hover:not(.selected) {
+      background: @cp-raised;
+    }
+  }
+}
+
+// ============================
+//  Event details
+// ============================
+
+.event-panel {
+  background: @cp-bg;
+  font-size: 14px;
+
+  .event-panel-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    background: linear-gradient(to right, fade(@cp-red, 14%), transparent 80%);
+    color: @cp-cyan;
+  }
+  .event-panel-icon {
+    color: @cp-red;
+  }
+  .event-panel-subtle,
+  .event-panel-invitee-count {
+    color: @cp-text-faint;
+  }
+  .event-panel-notes {
+    font-family: @cp-font-reading;
+    font-size: 13px;
+  }
+  .event-panel-answer {
+    background: @cp-raised;
+  }
+  .event-panel-card {
+    .hud-panel(@cp-red-mid; @cp-raised; @cp-cut);
+  }
+  .event-panel-proposal-comment {
+    border-radius: 0;
+    background: @cp-void;
+  }
+  .event-panel-calendar-swatch,
+  .date-picker .mini-month-view {
+    border-radius: 0;
+  }
+  // Guests' answers keep their color and lose their roundness.
+  .attendee-status {
+    border-radius: 0;
+  }
+}
+
+.answer-section .answer-section-buttons {
+  box-shadow: none;
+
+  .btn.ACCEPTED {
+    .hud-button-solid(@cp-green);
+  }
+  .btn.TENTATIVE {
+    .hud-button-solid(@cp-amber);
+  }
+  .btn.DECLINED {
+    .hud-button-solid(@cp-red);
+  }
+}
+
+.quick-event-popover .quick-event-popover-field {
+  border-radius: 0;
+}
+.agenda-in-this-email {
+  border-color: @cp-red-line;
+  background: @cp-raised;
+}

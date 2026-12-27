@@ -1,0 +1,213 @@
+@import 'ui-variables';
+@import 'hud';
+
+.preferences-wrap {
+  background: @cp-bg;
+
+  .preferences-content {
+    background: linear-gradient(to bottom, fade(@cp-red, 5%), transparent 220px), @cp-bg;
+  }
+}
+
+// ============================
+//  Groups of settings
+// ============================
+
+.settings-group-heading {
+  .hud-label();
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  color: @cp-red;
+
+  // Fades out toward the box's right edge.
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    margin-left: 14px;
+    background: linear-gradient(to right, @cp-red-dim, transparent);
+  }
+}
+.settings-group-heading-row .settings-group-heading {
+  flex: 1;
+  margin-right: 14px;
+}
+
+.settings-group {
+  .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+}
+.settings-row {
+  position: relative;
+
+  & + & {
+    border-top-color: @cp-red-line;
+  }
+  // Marks the row under the pointer without moving its text.
+  &:hover::after {
+    content: '';
+    position: absolute;
+    left: -@padding-small-horizontal;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: @cp-red;
+  }
+}
+.settings-row-label {
+  font-size: 15px;
+}
+.settings-group-description,
+.settings-row-hint,
+.settings-group-footnote {
+  font-size: 13px;
+  line-height: 17px;
+  color: @cp-text-faint;
+}
+
+.settings-notice {
+  .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut);
+
+  &.settings-notice-warning {
+    .hud-panel(fade(@cp-amber, 60%); #1e1510; @cp-cut);
+  }
+}
+
+.settings-row .text-select select {
+  color: @cp-cyan;
+}
+.text-select img.content-mask {
+  background-color: @cp-cyan-mid;
+}
+
+// ============================
+//  Appearance
+// ============================
+
+.preferences-wrap .container-appearance {
+  .appearance-mode-frame,
+  .theme-option-frame {
+    border-width: 1px;
+    border-radius: 0;
+  }
+  .appearance-mode-picture img {
+    background-color: @cp-red-mid;
+  }
+  .appearance-mode-option.active .appearance-mode-picture img {
+    background-color: @cp-cyan;
+  }
+  .appearance-mode-option,
+  .theme-option .theme-option-name {
+    .hud-label();
+    font-size: 12px;
+    color: @cp-text-faint;
+  }
+  .appearance-mode-option.active,
+  .theme-option.active .theme-option-name {
+    color: @cp-cyan;
+  }
+  .theme-option:hover:not(.active) .theme-option-frame {
+    border-color: @cp-red-mid;
+  }
+  .theme-option-badge,
+  .theme-option-use-when,
+  .theme-option-use-when button {
+    border-radius: 0;
+  }
+  .appearance-scale-slider .appearance-scale-track input[type='range'] {
+    &::-webkit-slider-runnable-track {
+      border-radius: 0;
+    }
+    &::-webkit-slider-thumb {
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%);
+    }
+  }
+}
+
+// ============================
+//  Shortcuts
+// ============================
+
+.preferences-wrap .container-keymaps {
+  .shortcut .shortcut-chip,
+  .shortcut-search .shortcut-key-query .shortcut-value,
+  .shortcut-search .shortcut-recorder.has-keys .shortcut-value,
+  .shortcut .shortcut-recorder.has-keys .shortcut-value {
+    border: 1px solid @cp-red-dim;
+    border-radius: 0;
+    background: @cp-raised;
+    font-family: @cp-font-micro;
+    font-weight: 400;
+    color: @cp-text;
+  }
+  .shortcut .shortcut-chip.added {
+    border-color: @cp-cyan;
+    background: @cp-cyan-fill;
+  }
+  .shortcut .shortcut-chip.conflict {
+    border-color: @cp-amber;
+  }
+  .shortcut .changed-dot {
+    border-radius: 0;
+  }
+  .shortcut .shortcut-recorder {
+    border-radius: 0;
+    outline-width: 1px;
+  }
+  .shortcut .add-shortcut {
+    opacity: 1;
+  }
+}
+
+// ============================
+//  Subscription
+// ============================
+
+.container-identity {
+  .identity-content-box {
+    .padded:last-child {
+      border-top-color: @cp-red-line;
+    }
+    .subscription-actions {
+      .hud-panel(@cp-red-mid; @cp-panel; @cp-cut);
+    }
+    .subscription-actions .btn.btn-emphasis {
+      .hud-button-solid();
+      background: none;
+
+      &:active {
+        border: 1px solid transparent;
+        background: none;
+      }
+    }
+  }
+  .feature-explore-title {
+    .hud-label();
+    color: @cp-red;
+  }
+  .feature-explore-grid .feature {
+    .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+
+    h3 {
+      .hud-label();
+      font-size: 16px;
+      font-weight: 600;
+    }
+    &:hover {
+      .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut);
+      transform: none;
+
+      h3 {
+        color: @cp-cyan;
+      }
+    }
+  }
+}
+
+.signature-style-frame,
+.signature-style-picture,
+.signature-preview,
+.signature-picture-thumb {
+  border-radius: 0;
+}

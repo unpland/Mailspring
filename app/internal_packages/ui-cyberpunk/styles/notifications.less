@@ -1,0 +1,171 @@
+@import 'ui-variables';
+@import 'hud';
+
+// ============================
+//  Cards at the foot of the sidebar
+// ============================
+
+.notifications {
+  background: @cp-void;
+  box-shadow: 0 -6px 6px @cp-void;
+}
+
+.notification {
+  --signal: @cp-cyan;
+  .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut);
+  position: relative;
+  color: @cp-text;
+
+  &.error {
+    --signal: @cp-red;
+    .hud-panel(@cp-red; @cp-raised; @cp-cut);
+  }
+  // A lit tab on the left edge carries the card's color.
+  &::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 3px;
+    height: 22px;
+    background: var(--signal);
+  }
+
+  .title {
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  img.content-mask {
+    background-color: var(--signal);
+  }
+  .subtitle {
+    opacity: 1;
+    color: @cp-text-muted;
+  }
+  .actions-wrapper {
+    gap: 8px;
+    padding: 0 10px 10px;
+  }
+  .action,
+  .action:first-child {
+    .hud-button(@cp-red-dim; @cp-panel; @cp-text);
+    padding: 3px 8px;
+    font-size: 13px;
+
+    &:hover {
+      .hud-button-lit();
+    }
+  }
+}
+
+.offline-indicator .offline-indicator-dot {
+  border-radius: 0;
+  background: @cp-amber;
+}
+
+// ============================
+//  Sync activity
+// ============================
+
+.sidebar-activity {
+  background: @cp-void;
+  box-shadow: inset 0 1px 0 @cp-red-line;
+  color: @cp-text-muted;
+
+  .item .inner {
+    border-bottom-color: @cp-red-line;
+  }
+  .item h2 {
+    .hud-label();
+    font-size: 13px;
+    color: @cp-red;
+  }
+  .item .sync-activity .account {
+    border-bottom-color: @cp-red-line;
+
+    .folder-progress::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 0;
+      background: @cp-green;
+    }
+    .folder-progress.busy::before {
+      border: 1px solid @cp-green;
+      background: transparent;
+    }
+    .folder-progress .progress-label {
+      .hud-micro();
+    }
+  }
+}
+
+// ============================
+//  Bars across the top
+// ============================
+
+.notifications-sticky .notifications-sticky-item {
+  border-bottom: 1px solid @cp-red;
+  background: @cp-raised;
+  color: @cp-text;
+
+  a {
+    .hud-label();
+    color: @cp-cyan;
+  }
+  a:hover,
+  a.default {
+    background: @cp-cyan-fill;
+    color: @cp-cyan;
+  }
+}
+
+// ============================
+//  Undo and sending toast
+// ============================
+
+.undo-redo-toast {
+  .content {
+    .hud-panel(@cp-cyan-mid; @cp-bg; @cp-cut);
+    opacity: 1;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.8));
+  }
+  .message {
+    color: @cp-text;
+  }
+  .action,
+  .action:hover,
+  .action:active {
+    .hud-button();
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+  .action .undo-action-text,
+  .action .send-action-text {
+    color: inherit;
+  }
+}
+.countdown {
+  .countdown-number {
+    font-family: @cp-font-micro;
+    color: @cp-cyan;
+  }
+  svg circle {
+    stroke-linecap: butt;
+    animation-name: hud-countdown;
+  }
+}
+@keyframes hud-countdown {
+  0% {
+    stroke-dashoffset: 0;
+    stroke: @cp-cyan;
+  }
+  65% {
+    stroke-dashoffset: 57.2px;
+    stroke: @cp-cyan;
+  }
+  100% {
+    stroke-dashoffset: 88px;
+    stroke: @cp-amber;
+  }
+}

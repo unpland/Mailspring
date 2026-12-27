@@ -1,0 +1,131 @@
+@import 'ui-variables';
+@import 'hud';
+
+.modal-container {
+  // Scan lines over the dimmed window.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+    opacity: 0;
+    transition: opacity 100ms ease-out;
+  }
+  &.animate::before {
+    opacity: 1;
+  }
+
+  .modal {
+    .hud-panel(@cp-red; @cp-raised; 14);
+    color: @cp-text;
+    transform: translateY(8px);
+    transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 140ms ease-out;
+    clip-path: polygon(0 0, 100% 0, 100% ~'calc(100% - 14px)', ~'calc(100% - 14px)' 100%, 0 100%);
+  }
+  &.animate .modal {
+    transform: none;
+  }
+}
+
+// ============================
+//  Feature limit and upgrade pop-ups
+// ============================
+
+.modal .feature-usage-modal {
+  .feature-header {
+    border-bottom: 1px solid @cp-red-dim;
+    border-radius: 0;
+    background: repeating-linear-gradient(135deg, fade(@cp-red, 7%) 0 6px, transparent 6px 14px),
+      @cp-panel;
+    color: @cp-text;
+  }
+  .header-text,
+  .feature-name {
+    .hud-label();
+    color: @cp-red;
+  }
+  .recharge-text {
+    opacity: 1;
+    color: @cp-text-muted;
+  }
+  .feature-cta h2 {
+    .hud-label();
+    color: @cp-cyan;
+  }
+  .pro-description li::before {
+    color: @cp-green;
+  }
+}
+
+// ============================
+//  What's new
+// ============================
+
+.whats-new {
+  h1,
+  h2 {
+    .hud-label();
+    letter-spacing: 0.05em;
+    color: @cp-red;
+  }
+  button:not(.btn):focus-visible {
+    outline: 1px solid @cp-cyan;
+  }
+  p,
+  li {
+    font-family: @cp-font-reading;
+    font-size: 14px;
+  }
+}
+.whats-new-welcome {
+  background: linear-gradient(to bottom, fade(@cp-red, 12%), transparent 55%);
+}
+// The snow doesn't suit a HUD.
+.whats-new-snow {
+  display: none;
+}
+.whats-new-close {
+  border-radius: 0;
+  background: @cp-panel;
+  box-shadow: inset 0 0 0 1px @cp-red-mid;
+
+  &::before,
+  &::after {
+    background: @cp-red;
+  }
+  &:hover {
+    background: @cp-cyan-fill;
+    box-shadow: inset 0 0 0 1px @cp-cyan;
+
+    &::before,
+    &::after {
+      background: @cp-cyan;
+    }
+  }
+}
+.whats-new-media {
+  border-bottom-color: @cp-red-dim;
+  background: linear-gradient(@cp-red-line 1px, transparent 1px) 0 0 ~'/' 24px 24px,
+    linear-gradient(to right, @cp-red-line 1px, transparent 1px) 0 0 ~'/' 24px 24px, @cp-void;
+
+  img {
+    border-radius: 0;
+    box-shadow: 0 0 0 1px @cp-cyan-mid, 0 14px 34px rgba(0, 0, 0, 0.8);
+  }
+}
+.whats-new-points li::before {
+  border-radius: 0;
+  background: @cp-cyan;
+}
+.whats-new-footer {
+  border-top-color: @cp-red-dim;
+}
+.whats-new-dot {
+  border-radius: 0;
+
+  &::after {
+    border-radius: 0;
+    background: @cp-red-mid;
+  }
+}

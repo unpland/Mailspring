@@ -4,6 +4,7 @@
   "theme": "ui",
   "version": "1.0.0",
   "description": "A game-interface skin: red wireframe panels, cyan selection, condensed type",
+  "stylesOnboarding": true,
   "license": "GPL-3.0",
   "engines": {
     "mailspring": "*"

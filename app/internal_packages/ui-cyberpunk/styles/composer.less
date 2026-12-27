@@ -1,0 +1,327 @@
+@import 'ui-variables';
+@import 'hud';
+
+// ============================
+//  Recipients and subject
+// ============================
+
+.composer-inner-wrap .composer-header .tokenizing-field,
+.composer-inner-wrap .composer-header .tokenizing-field-wrap,
+.composer-inner-wrap .composer-participant-field input {
+  background: transparent;
+}
+
+.composer-participant-field .tokenizing-field-label,
+.composer-inner-wrap .composer-field-label {
+  .hud-label();
+  font-size: 13px;
+  color: @cp-red;
+}
+.composer-inner-wrap .composer-header-actions .action {
+  .hud-label();
+  font-size: 13px;
+  color: @cp-text-faint;
+
+  &:hover {
+    color: @cp-cyan;
+  }
+}
+
+.composer-participant-field,
+.composer-inner-wrap .composer-subject {
+  &::after {
+    background: @cp-red-line;
+  }
+  // The line under the field being filled in lights up.
+  &:focus-within::after {
+    background: linear-gradient(to right, @cp-cyan, @cp-cyan-dim 60%, @cp-red-line);
+  }
+}
+
+.composer-inner-wrap .composer-subject input {
+  font-size: 18px;
+  font-weight: 600;
+
+  &::placeholder {
+    color: @cp-text-faint;
+  }
+}
+
+.tokenizing-field .token {
+  border: 0;
+  border-radius: 0;
+  margin: 1px 5px 1px 1px;
+  background: @cp-raised;
+  box-shadow: inset 0 0 0 1px @cp-red-dim;
+  color: @cp-text;
+
+  &:hover {
+    background: @cp-cyan-fill;
+    box-shadow: inset 0 0 0 1px @cp-cyan-mid;
+  }
+  &.selected,
+  &.dragging {
+    border: 0;
+    border-radius: 0;
+    margin: 1px 5px 1px 1px;
+    background: @cp-cyan-dim;
+    box-shadow: inset 0 0 0 1px @cp-cyan;
+    color: #ffffff;
+
+    .action,
+    .secondary,
+    .participant-secondary {
+      color: @cp-text;
+    }
+    .action img {
+      background-color: @cp-cyan;
+    }
+  }
+  .action img {
+    background-color: @cp-red;
+  }
+  &.invalid {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px @cp-amber;
+    border: 0;
+    color: @cp-amber;
+  }
+}
+body.is-blurred .tokenizing-field .token:not(.invalid) {
+  background: @cp-raised;
+}
+.tokenizing-field .content-container:not(.empty),
+.tokenizing-field .completions-notice {
+  border: 1px solid @cp-cyan-mid;
+  border-radius: 0;
+  background: @cp-panel;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.8);
+}
+
+// Names and addresses keep their own case.
+.composer-participant-field .button-dropdown .primary-item,
+.composer-participant-field .button-dropdown .only-item {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  color: @cp-text;
+}
+.message-item-white-wrap.composer-outer-wrap
+  .composer-participant-field
+  .dropdown-component
+  .signature-button-dropdown {
+  .only-item {
+    background: transparent;
+    box-shadow: none;
+  }
+  svg {
+    color: @cp-red;
+  }
+  img.content-mask {
+    background-color: @cp-red;
+  }
+  .only-item:hover svg {
+    color: @cp-cyan;
+  }
+}
+
+// ============================
+//  Writing area
+// ============================
+
+.RichEditor-root .RichEditor-content {
+  font-family: @cp-font-reading;
+  font-size: 14px;
+  line-height: 1.55;
+  color: @cp-text;
+}
+.composer-editor-plaintext textarea {
+  font-family: @cp-font-micro;
+  font-size: 14px;
+  background: transparent;
+}
+.RichEditor-root blockquote,
+.RichEditor-root .uneditable blockquote {
+  border-left: 1px solid @cp-red-mid;
+  color: @cp-text-muted;
+}
+
+.RichEditor-toolbar {
+  font-family: @cp-font-label;
+
+  .floating-container {
+    border-bottom-color: @cp-red-line;
+  }
+  .divider {
+    border-right-color: @cp-red-line;
+  }
+  button {
+    color: @cp-red;
+
+    &:hover,
+    &.active {
+      color: @cp-cyan;
+    }
+    &.active {
+      background: @cp-cyan-fill;
+      box-shadow: inset 0 0 0 1px @cp-cyan-dim;
+    }
+    select {
+      color: @cp-text-muted;
+      font-family: @cp-font-label;
+      font-size: 15px;
+    }
+  }
+  .color-picker > button {
+    box-shadow: 0 0 0 1px @cp-red-mid;
+  }
+  .dropdown {
+    border: 1px solid @cp-red-mid;
+    background: @cp-panel;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  }
+}
+
+.RichEditor-root .template-variable {
+  border: 1px solid fade(@cp-amber, 45%);
+  background: fade(@cp-amber, 12%);
+  color: @cp-amber;
+
+  &.selected {
+    border-color: @cp-amber;
+  }
+}
+.template-status-bar {
+  border: 1px solid fade(@cp-amber, 45%);
+  background: fade(@cp-amber, 10%);
+  color: @cp-amber;
+}
+
+.composer-inner-wrap .composer-drop-cover {
+  border: 1px solid @cp-cyan;
+  border-radius: 0;
+  background: repeating-linear-gradient(135deg, fade(@cp-cyan, 6%) 0 8px, transparent 8px 18px),
+    fade(@cp-void, 86%);
+
+  .centered {
+    .hud-label();
+    color: @cp-cyan;
+
+    img {
+      background-color: @cp-cyan;
+    }
+  }
+}
+
+// ============================
+//  Bottom bar
+// ============================
+
+.composer-inner-wrap .composer-action-bar-wrap,
+.composer-full-window .composer-inner-wrap .composer-action-bar-wrap,
+#message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap .composer-action-bar-wrap {
+  border-top: 1px solid @cp-red-line;
+  border-radius: 0;
+  background: @cp-bg;
+  box-shadow: none;
+
+  .btn.btn-toolbar:not(.btn-emphasis) {
+    color: @cp-red;
+
+    img.content-mask {
+      background-color: @cp-red;
+    }
+    svg {
+      color: @cp-red;
+    }
+    &:hover,
+    &.btn-enabled {
+      background: transparent;
+      border-image: none;
+      color: @cp-cyan;
+
+      img.content-mask {
+        background-color: @cp-cyan;
+      }
+      svg {
+        color: @cp-cyan;
+      }
+    }
+  }
+  .btn-send .primary-item,
+  .btn-send .only-item {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}
+
+// A reply being written in the message list.
+#message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap {
+  .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+
+  .RichEditor-toolbar .inner {
+    background: @cp-panel;
+  }
+  &.focused {
+    .hud-panel(@cp-cyan-mid; @cp-panel; @cp-cut);
+  }
+  .composer-action-bar-wrap {
+    clip-path: polygon(0 0, 100% 0, 100% ~'calc(100% - @{cp-cut})', ~'calc(100% - @{cp-cut})' 100%, 0 100%);
+  }
+}
+
+// ============================
+//  Attachments
+// ============================
+
+.nylas-attachment-item {
+  .inner {
+    background: transparent;
+  }
+  .file-info-wrap,
+  .file-action-icon,
+  .file-thumbnail-preview {
+    border-color: @cp-red-dim;
+    border-radius: 0;
+    background: @cp-raised;
+  }
+  .file-info-wrap .file-size {
+    .hud-micro();
+    color: @cp-text-faint;
+  }
+  .file-action-icon {
+    img {
+      background-color: @cp-red;
+    }
+    &:hover,
+    &:active {
+      background: @cp-cyan-fill;
+
+      img {
+        background-color: @cp-cyan;
+      }
+    }
+  }
+  .progress-bar-wrap .progress-foreground {
+    border-radius: 0;
+    background: @cp-cyan;
+  }
+}
+
+.send-reminders-header,
+.translate-message-header {
+  border-bottom: 1px solid @cp-red-line;
+  border-radius: 0;
+  background: @cp-raised;
+  color: @cp-text-muted;
+
+  img {
+    background-color: @cp-violet;
+  }
+}
+.translate-message-header .message,
+.translate-message-header .actions .action {
+  border-color: @cp-red-dim;
+  border-radius: 0;
+  background: transparent;
+}
