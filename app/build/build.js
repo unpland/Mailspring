@@ -460,6 +460,18 @@ async function runPackager() {
   }
 }
 
+// Packaging invalidates the signature Electron ships with. macOS ties keychain permissions to an
+// app's signature, so a build without a certificate still needs a valid one.
+async function signMacAppAdHoc() {
+  const appPath = path.join(
+    outputDir,
+    `${packageJSON.productName}-darwin-${arch}`,
+    `${packageJSON.productName}.app`
+  );
+  await spawn({ cmd: 'codesign', args: ['--force', '--deep', '--sign', '-', appPath] });
+  await spawn({ cmd: 'codesign', args: ['--verify', '--deep', '--strict', appPath] });
+}
+
 async function createMacZip() {
   const zipPath = path.join(outputDir, `${packageJSON.productName}.zip`);
   if (fs.existsSync(zipPath)) {
@@ -559,6 +571,10 @@ async function createRpmInstaller() {
 
 async function main() {
   await runPackager();
+
+  if (platform === 'darwin' && !process.env.SIGN_BUILD) {
+    await signMacAppAdHoc();
+  }
 
   if (process.argv.includes('--skip-installers')) {
     console.log('---> Skipping installer creation (--skip-installers flag detected)');
