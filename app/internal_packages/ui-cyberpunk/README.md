@@ -9,7 +9,7 @@ icons are original. Fonts: Rajdhani and Share Tech Mono, SIL Open Font License (
   variables. Variables only, because every stylesheet in the app imports it.
 - `styles/hud.less`: mixins for shapes and type: `.hud-panel()`, `.hud-button()`,
   `.hud-button-solid()`, `.hud-label()`, `.hud-micro()`, `.hud-selected-row()`, `.hud-brackets()`,
-  `.hud-icon()`.
+  `.hud-icon()`, `.hud-backdrop()`.
 - `styles/controls.less`: buttons, fields, scrollbars and tags, shared by all screens.
 - `styles/icons.less`: replaces the app's mask icons.
 - One file per screen after that. Add new ones to `styles/index.less`.
@@ -20,3 +20,5 @@ icons are original. Fonts: Rajdhani and Share Tech Mono, SIL Open Font License (
   are for status only.
 - Reading text is `@cp-text` in the regular face, never red and never uppercase.
 - Use `.hud-micro()` for counts and times, not for sentences.
+- The shared `.btn` paints its fill with `border-image`, which covers `background-image`. A button
+  that draws its own icon needs `border-image: none`.

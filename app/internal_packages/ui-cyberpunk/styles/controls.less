@@ -54,6 +54,10 @@ input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']) {
   &::placeholder {
     color: @cp-text-faint;
   }
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px @cp-cyan-dim;
+  }
 }
 
 input[type='checkbox'],
@@ -120,15 +124,21 @@ select {
   box-shadow: inset 0 0 0 1px fade(@cp-red, 55%);
 }
 
-// Label colors are inline and pastel, so the hue is kept and the rest is rebuilt from it.
+// The inline label colors are made for light themes, so only the hue is kept.
 .mail-label {
   .hud-micro();
   position: relative;
   line-height: 18px;
   border-radius: 0;
+  color: hsl(var(--label-hue), 85%, 70%) !important;
   background: transparent !important;
-  box-shadow: inset 2px 0 0 currentColor, inset 0 0 0 1px fade(@cp-red-dim, 80%) !important;
-  filter: saturate(1.5) brightness(2.1);
+  box-shadow:
+    inset 2px 0 0 currentColor,
+    inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent) !important;
+
+  .x {
+    background-color: currentColor !important;
+  }
 }
 
 .nav-rail-tooltip {

@@ -1,2 +1,383 @@
+// The reading pane. Frames and headers are part of the interface; the message itself is plain,
+// comfortable text.
 @import 'ui-variables';
 @import 'hud';
+
+// An envelope in a targeting frame, seen when no message covers it.
+@emblem-color: escape(@cp-red-line);
+@emblem: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='@{emblem-color}' stroke-width='2'><path d='M72 88H168V140L156 152H72ZM73 89L120 124L167 89'/><path d='M40 70V40H70M170 40H200V70M200 170V200H170M70 200H40V170' stroke-width='3'/><path d='M120 20V34M120 206V220M20 120H34M206 120H220M84 164H132M84 172H108'/></svg>");
+
+.column-MessageList {
+  position: relative;
+  .hud-backdrop();
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: @emblem center / 240px no-repeat;
+  }
+}
+
+#message-list {
+  background: transparent;
+  counter-reset: message;
+
+  // ============================
+  //  Subject
+  // ============================
+
+  .message-subject-wrap {
+    margin-top: 12px;
+    margin-bottom: 14px;
+    padding: 0 14px 10px;
+    border-bottom: 1px solid @cp-red-dim;
+    line-height: 1.25;
+  }
+  .message-subject {
+    font-family: @cp-font-label;
+    font-size: 24px;
+    font-weight: 600;
+    color: @cp-red;
+  }
+  .message-icons-wrap img {
+    background: @cp-red-mid;
+
+    &:hover {
+      background: @cp-cyan;
+    }
+  }
+
+  // ============================
+  //  Messages
+  // ============================
+
+  .message-item-wrap {
+    counter-increment: message;
+
+    .message-item-white-wrap {
+      .hud-panel(@cp-red-dim; @cp-panel; 14px);
+    }
+    &.collapsed .message-item-white-wrap {
+      .hud-panel(@cp-red-line; @cp-bg; @cp-cut);
+      padding-top: 12px;
+      padding-bottom: 2px;
+    }
+    &.collapsed:hover .message-item-white-wrap {
+      .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut);
+    }
+    &.collapsed .message-item-area {
+      .collapsed-from {
+        color: @cp-text;
+        font-weight: 600;
+      }
+      .collapsed-snippet {
+        color: @cp-text-faint;
+      }
+      .collapsed-timestamp {
+        .hud-micro();
+        color: @cp-text-faint;
+      }
+      .collapsed-attachment {
+        filter: invert(1);
+      }
+    }
+  }
+
+  .message-header {
+    padding-top: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed @cp-red-dim;
+
+    .message-time {
+      .hud-micro();
+      min-width: 0;
+      color: @cp-text-faint;
+    }
+    // Which message of the thread this is.
+    .message-header-right::before {
+      .hud-micro();
+      content: '#' counter(message, decimal-leading-zero);
+      margin-right: 12px;
+      color: @cp-red;
+    }
+    .message-actions {
+      height: 24px;
+      border: 1px solid @cp-red-dim;
+      border-radius: 0;
+
+      .btn-icon {
+        height: 22px;
+        opacity: 1;
+        border-right-color: @cp-red-dim;
+
+        img.content-mask {
+          background-color: @cp-red;
+        }
+        &:hover {
+          background: @cp-cyan-fill;
+
+          img.content-mask {
+            background-color: @cp-cyan;
+          }
+        }
+      }
+    }
+    .header-row {
+      color: @cp-text-muted;
+    }
+  }
+
+  .message-participants {
+    .from-contact {
+      font-family: @cp-font-label;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: @cp-cyan;
+
+      .participant-primary {
+        color: @cp-cyan;
+      }
+      .participant-secondary {
+        font-size: 14px;
+        font-weight: 500;
+        color: @cp-text-muted;
+      }
+    }
+  }
+
+  .header-toggle-control img {
+    background: @cp-red-mid;
+  }
+
+  .footer-reply-area-wrap {
+    .hud-panel(@cp-red-dim; @cp-void; 14px);
+    margin-top: 8px;
+    color: @cp-red;
+
+    img.content-mask {
+      background-color: @cp-red;
+    }
+    .reply-text {
+      .hud-label();
+    }
+    &:hover {
+      .hud-panel(@cp-cyan; @cp-cyan-fill; 14px);
+      color: @cp-cyan;
+
+      img.content-mask {
+        background-color: @cp-cyan;
+      }
+    }
+  }
+
+  .minified-bundle {
+    .num-messages {
+      .hud-micro();
+      border: 1px solid @cp-red-mid;
+      border-radius: 0;
+      line-height: 26px;
+      background: @cp-void;
+      color: @cp-red;
+    }
+    &:hover .num-messages {
+      border-color: @cp-cyan;
+      color: @cp-cyan;
+    }
+    .msg-line {
+      border-radius: 0;
+      border-top-color: @cp-red-line;
+      background: @cp-bg;
+      box-shadow:
+        inset 1px 0 0 @cp-red-line,
+        inset -1px 0 0 @cp-red-line;
+    }
+  }
+
+  .show-hidden-messages,
+  .message-body-error {
+    background: @cp-raised;
+    border-color: @cp-red-dim;
+    color: @cp-text-muted;
+  }
+
+  // Bright yellow behind pale text otherwise.
+  search-match,
+  .search-match {
+    color: @cp-on-bright;
+    border-radius: 0;
+  }
+}
+
+// ============================
+//  Attachments
+// ============================
+
+.nylas-attachment-item {
+  .file-info-wrap,
+  .file-action-icon,
+  .file-thumbnail-preview {
+    border-color: @cp-red-dim;
+    border-radius: 0 !important;
+    background-color: @cp-void;
+  }
+  .file-info-wrap .file-name {
+    font-weight: 600;
+    color: @cp-text;
+  }
+  .file-info-wrap .file-size {
+    .hud-micro();
+    color: @cp-text-faint;
+  }
+  .file-action-icon img {
+    background-color: @cp-red;
+  }
+  .file-action-icon:hover {
+    background-color: @cp-cyan-fill;
+
+    img {
+      background-color: @cp-cyan;
+    }
+  }
+  &.file-attachment-item:focus {
+    .file-info-wrap,
+    .file-action-icon,
+    .file-thumbnail-preview {
+      border-color: @cp-cyan;
+    }
+  }
+}
+.download-all {
+  color: @cp-text-muted;
+
+  img {
+    background-color: @cp-red;
+  }
+  .download-all-action:hover {
+    color: @cp-cyan;
+
+    img {
+      background-color: @cp-cyan;
+    }
+  }
+}
+
+// ============================
+//  Find in thread
+// ============================
+
+.find-in-thread {
+  background: @cp-void;
+
+  &.enabled {
+    border-bottom: 1px solid @cp-red-dim;
+  }
+  .selection-progress {
+    .hud-micro();
+  }
+  // Doubled, since these images are drawn at half size.
+  .btn-find-in-thread img.content-mask {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// ============================
+//  Nothing or several selected
+// ============================
+
+.selected-items-stack .selected-items-stack-content {
+  .stack .card svg {
+    stroke: @cp-red-dim;
+    fill: @cp-panel;
+  }
+  .count-info .count {
+    font-family: @cp-font-label;
+    font-weight: 700;
+    color: @cp-cyan;
+  }
+  .count-info .count-message {
+    .hud-label();
+    color: @cp-text-muted;
+  }
+}
+
+// ============================
+//  Contact panel
+// ============================
+
+.column-MessageListSidebar {
+  background-color: @cp-bg;
+  border-left: 1px solid @cp-red-dim;
+}
+.sidebar-panels {
+  .sidebar-panel {
+    background: @cp-bg;
+  }
+  .sidebar-panel-switcher {
+    .hud-label();
+    border-radius: 0;
+    color: @cp-red;
+
+    &:hover {
+      background: @cp-cyan-fill;
+      color: @cp-cyan;
+    }
+  }
+}
+.sidebar-section {
+  .hud-panel();
+}
+.sidebar-section h2,
+.sidebar-contact-card h2 {
+  .hud-label();
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: @cp-red;
+
+  &::after {
+    background: @cp-red-dim;
+    height: 1px;
+  }
+}
+.sidebar-contact-card h2:first-child {
+  margin-top: 14px;
+}
+.sidebar-participant-picker button {
+  border-radius: 0;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    background: @cp-cyan-fill;
+    color: @cp-cyan;
+  }
+}
+
+.participant-profile {
+  .full-name {
+    .hud-label();
+    color: @cp-cyan;
+  }
+  .profile-section .icon-row > svg {
+    color: @cp-red;
+  }
+}
+.contact-profile-photo,
+.contact-profile-photo > * {
+  border-radius: 0 !important;
+}
+.related-threads {
+  .related-thread-icon {
+    color: @cp-red;
+  }
+  .related-thread:hover {
+    background: @cp-cyan-fill;
+    color: @cp-cyan;
+  }
+  .timestamp {
+    .hud-micro();
+    color: @cp-text-faint;
+  }
+}
