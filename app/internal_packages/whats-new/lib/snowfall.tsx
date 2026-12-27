@@ -6,23 +6,19 @@ const BUTTON_CORNER = 4;
 const CRYSTAL_MIN_RADIUS = 2.6;
 const MAX_STEP_SECONDS = 0.05;
 
-// The circle drawn inside mailspring.png, as fractions of the image's size.
-const ICON_CIRCLE = { centerX: 0.5, centerY: 0.484, radius: 0.4375 };
-// Snow slides off the sides of the circle, so only this much of its width holds any.
-const ICON_HOLD = 0.74;
+// The tile drawn inside mailspring.png, as fractions of the image's size. Its corners are round, so
+// snow only holds on the flat part between them.
+const ICON_TILE = { top: 0.049, flatStart: 0.25, flatWidth: 0.5 };
 
 // Uses layout offsets because the modal and its pages are mid-transform as they animate in, which
 // skews getBoundingClientRect.
 function ledgeFor(el: HTMLElement): Ledge {
   const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = el;
   if (el.dataset.snowLedge === 'icon') {
-    const radius = offsetWidth * ICON_CIRCLE.radius;
-    const hold = radius * ICON_HOLD;
-    const centerY = offsetTop + offsetHeight * ICON_CIRCLE.centerY;
     return {
-      left: offsetLeft + offsetWidth * ICON_CIRCLE.centerX - hold,
-      width: hold * 2,
-      top: (x) => centerY - Math.sqrt(Math.max(0, radius * radius - (x - hold) ** 2)),
+      left: offsetLeft + offsetWidth * ICON_TILE.flatStart,
+      width: offsetWidth * ICON_TILE.flatWidth,
+      top: () => offsetTop + offsetHeight * ICON_TILE.top,
     };
   }
   // The modal opens with a button focused, and its ring would hide most of the snow behind it.
