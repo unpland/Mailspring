@@ -16,7 +16,7 @@ import { FsUtils } from 'mailspring-exports';
 // it would silently break every existing Claude Desktop registration.
 
 // Distinct from the 'mailspring' entry an official Mailspring install registers.
-const ENTRY_NAME = 'email-app';
+const ENTRY_NAME = 'mailspring-cyberpunk';
 
 interface McpServerEntry {
   command: string;
