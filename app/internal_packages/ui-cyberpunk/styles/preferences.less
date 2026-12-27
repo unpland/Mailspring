@@ -76,9 +76,6 @@
 .settings-row .text-select select {
   color: @cp-cyan;
 }
-.text-select img.content-mask {
-  background-color: @cp-cyan;
-}
 
 // ============================
 //  Appearance
@@ -216,9 +213,11 @@
 //  Accounts
 // ============================
 
-// Provider artwork is drawn on white tiles. Inverting darkens the tile, and turning the hue back
-// keeps each provider's own colors.
-.preferences-sidebar .item .icon img[src*='providers/'],
-.account-header img[src*='providers/'] {
-  filter: invert(0.92) hue-rotate(180deg);
+// The generic mail account's artwork is a white envelope on a white tile, which turns into a blank
+// square at this size. Providers with a logo keep it.
+@account-line: escape(@cp-red);
+@account-tile: escape(@cp-raised);
+@account-edge: escape(@cp-red-mid);
+img[src*='ic-settings-account-imap'] {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='@{account-line}' stroke-width='1.8'><path d='M.75 .75H23.25V18L18 23.25H.75Z' fill='@{account-tile}' stroke='@{account-edge}' stroke-width='1.5'/><path d='M5 7.5H19V15L17 17H5ZM5.5 8L12 13L18.5 8'/></svg>");
 }
