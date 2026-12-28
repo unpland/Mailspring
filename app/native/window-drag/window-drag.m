@@ -1,23 +1,14 @@
-// Lets a frameless window be dragged by a press that macOS counts as part of a double-click.
+// Lets a frameless window be dragged by a press that follows another press at the same spot.
 //
-// macOS doesn't move a window for a press whose clickCount is above 1, so a drag begun soon after a
-// click at the same spot leaves the window where it is. This monitor hands such presses on as single
-// ones. The release keeps its count, so a double-click still zooms, unless the press became a drag.
+// macOS treats such a press as the second half of a double-click: -performWindowDragWithEvent: leaves
+// the window where it is, even when the event says clickCount 1. This monitor takes those presses
+// and moves the window itself. A release without movement passes through, so double-clicks still zoom.
 #import <AppKit/AppKit.h>
 
+static const CGFloat kSameSpot = 10;
 static const CGFloat kDragThreshold = 3;
 
-static NSEvent *asSingleClick(NSEvent *event) {
-  return [NSEvent mouseEventWithType:event.type
-                            location:event.locationInWindow
-                       modifierFlags:event.modifierFlags
-                           timestamp:event.timestamp
-                        windowNumber:event.windowNumber
-                             context:nil
-                         eventNumber:event.eventNumber
-                          clickCount:1
-                            pressure:event.pressure];
-}
+static CGFloat distance(NSPoint a, NSPoint b) { return hypot(a.x - b.x, a.y - b.y); }
 
 // Chromium's content view declines hits in `-webkit-app-region: drag` areas.
 static BOOL isInDragArea(NSEvent *event) {
@@ -26,22 +17,59 @@ static BOOL isInDragArea(NSEvent *event) {
   return content && NSPointInRect(point, content.frame) && [content hitTest:point] == nil;
 }
 
-static void installMonitor(void) {
-  static BOOL pressedInDragArea = NO;
-  static NSPoint pressedAt;
-
-  [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskLeftMouseUp
-                                        handler:^NSEvent *(NSEvent *event) {
-    if (event.type == NSEventTypeLeftMouseDown) {
-      pressedInDragArea = event.clickCount > 1 && isInDragArea(event);
-      pressedAt = NSEvent.mouseLocation;
-      return pressedInDragArea ? asSingleClick(event) : event;
+static void moveWindow(NSWindow *window, NSPoint origin) {
+  NSPoint pointer = NSEvent.mouseLocation;
+  for (NSScreen *screen in NSScreen.screens) {
+    if (NSMouseInRect(pointer, screen.frame, NO)) {
+      // The menu bar stays clear, as in a native drag.
+      origin.y = MIN(origin.y, NSMaxY(screen.visibleFrame) - NSHeight(window.frame));
     }
-    NSPoint now = NSEvent.mouseLocation;
-    BOOL dragged = hypot(now.x - pressedAt.x, now.y - pressedAt.y) > kDragThreshold;
-    BOOL endsDrag = pressedInDragArea && dragged;
-    pressedInDragArea = NO;
-    return endsDrag ? asSingleClick(event) : event;
+  }
+  [window setFrameOrigin:origin];
+}
+
+static void installMonitor(void) {
+  static NSTimeInterval lastPressTime = 0;
+  static NSPoint pressPoint;
+  static NSPoint windowOrigin;
+  static __weak NSWindow *draggedWindow = nil;
+  static BOOL moved = NO;
+
+  NSEventMask mask =
+      NSEventMaskLeftMouseDown | NSEventMaskLeftMouseDragged | NSEventMaskLeftMouseUp;
+  [NSEvent addLocalMonitorForEventsMatchingMask:mask handler:^NSEvent *(NSEvent *event) {
+    NSPoint pointer = NSEvent.mouseLocation;
+
+    if (event.type == NSEventTypeLeftMouseDown) {
+      BOOL repeated = event.clickCount > 1 ||
+                      (event.timestamp - lastPressTime <= NSEvent.doubleClickInterval &&
+                       distance(pointer, pressPoint) <= kSameSpot);
+      lastPressTime = event.timestamp;
+      pressPoint = pointer;
+      moved = NO;
+      BOOL takesOver = repeated && !(event.modifierFlags & NSEventModifierFlagControl) &&
+                       event.window.movable &&
+                       !(event.window.styleMask & NSWindowStyleMaskFullScreen) &&
+                       isInDragArea(event);
+      draggedWindow = takesOver ? event.window : nil;
+      windowOrigin = event.window.frame.origin;
+      return takesOver ? nil : event;
+    }
+
+    NSWindow *window = draggedWindow;
+    if (!window) return event;
+
+    if (event.type == NSEventTypeLeftMouseDragged) {
+      moved = moved || distance(pointer, pressPoint) > kDragThreshold;
+      if (moved) {
+        moveWindow(window, NSMakePoint(windowOrigin.x + pointer.x - pressPoint.x,
+                                       windowOrigin.y + pointer.y - pressPoint.y));
+      }
+      return nil;
+    }
+
+    draggedWindow = nil;
+    return moved ? nil : event;
   }];
 }
 
