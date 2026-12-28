@@ -37,7 +37,7 @@ body.platform-linux:not(.is-blurred) .toolbar-window-controls button {
   }
 }
 .outline-view .item.empty-categories {
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 // The formatting bar and signature menu are panel-colored, and would show as white patches.
@@ -48,4 +48,19 @@ body.window-type-composer .sheet {
 // Frame gray would sit behind this one line of the panel.
 .event-panel .tokenizing-field .header-container {
   background: transparent;
+}
+.preferences-wrap .container-keymaps .shortcut:hover .remove-shortcut {
+  opacity: 1;
+}
+
+// Initials are white on any hue. The shared filter dims them along with their tile, and dulls real
+// photos too, so only the tile is darkened here.
+.contact-list .contact-list-avatar,
+.contact-detail-column .contact-hero .contact-profile-photo .profile-photo {
+  filter: none;
+}
+.contact-list .contact-list-avatar,
+.contact-detail-column .contact-hero .contact-profile-photo .profile-photo .default-profile-image,
+.contact-profile-photo .profile-photo .default-profile-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
 }
