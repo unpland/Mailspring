@@ -277,7 +277,7 @@ function buildPackagerOptions() {
     appVersion: packageJSON.version,
     platform,
     protocols: [
-      { name: 'Mailspring Protocol', schemes: ['mailspring'] },
+      // mailspring:// is left out so those links stay with an official Mailspring install.
       { name: 'Mailto Protocol', schemes: ['mailto'] },
     ],
     dir: appDir,
@@ -289,7 +289,7 @@ function buildPackagerOptions() {
       win32: path.resolve(appDir, 'build', 'resources', 'win', 'mailspring-square.ico'),
       linux: undefined,
     }[platform],
-    name: { darwin: 'Mailspring', win32: 'Mailspring', linux: 'mailspring' }[platform],
+    name: { darwin: packageJSON.productName, win32: 'Mailspring', linux: 'mailspring' }[platform],
     appCopyright: `Copyright (C) 2014-${new Date().getFullYear()} Foundry 376, LLC. All rights reserved.`,
     derefSymlinks: false,
     asar: {
@@ -388,7 +388,7 @@ function buildPackagerOptions() {
             // cannot match to a profile scoped to that binary.
             // Note: electron-osx-sign passes the .app bundle path (not the
             // inner executable path) when signing the top-level app bundle.
-            const isMainExecutable = filePath.endsWith('/Mailspring.app');
+            const isMainExecutable = filePath.endsWith(`/${packageJSON.productName}.app`);
             return {
               hardenedRuntime: true,
               entitlements: path.resolve(
@@ -426,7 +426,7 @@ function buildPackagerOptions() {
         ? [path.resolve(appDir, 'build', 'resources', 'mac', 'new-mail.mp3'), fmHelperPath]
             .filter(Boolean)
         : undefined,
-    appBundleId: 'com.mailspring.mailspring',
+    appBundleId: packageJSON.macBundleId,
     afterCopy: [
       runCopyPlatformSpecificResources,
       runWriteCommitHashIntoPackage,
@@ -460,15 +460,27 @@ async function runPackager() {
   }
 }
 
+// Packaging invalidates the signature Electron ships with. macOS ties keychain permissions to an
+// app's signature, so a build without a certificate still needs a valid one.
+async function signMacAppAdHoc() {
+  const appPath = path.join(
+    outputDir,
+    `${packageJSON.productName}-darwin-${arch}`,
+    `${packageJSON.productName}.app`
+  );
+  await spawn({ cmd: 'codesign', args: ['--force', '--deep', '--sign', '-', appPath] });
+  await spawn({ cmd: 'codesign', args: ['--verify', '--deep', '--strict', appPath] });
+}
+
 async function createMacZip() {
-  const zipPath = path.join(outputDir, 'Mailspring.zip');
+  const zipPath = path.join(outputDir, `${packageJSON.productName}.zip`);
   if (fs.existsSync(zipPath)) {
     fs.unlinkSync(zipPath);
   }
-  const cwd = path.join(outputDir, `Mailspring-darwin-${arch}`);
+  const cwd = path.join(outputDir, `${packageJSON.productName}-darwin-${arch}`);
   await spawn({
     cmd: 'zip',
-    args: ['-9', '-y', '-r', '-9', '-X', zipPath, 'Mailspring.app'],
+    args: ['-9', '-y', '-r', '-9', '-X', zipPath, `${packageJSON.productName}.app`],
     opts: { cwd },
   });
   console.log(`>> Created ${zipPath}`);
@@ -559,6 +571,10 @@ async function createRpmInstaller() {
 
 async function main() {
   await runPackager();
+
+  if (platform === 'darwin' && !process.env.SIGN_BUILD) {
+    await signMacAppAdHoc();
+  }
 
   if (process.argv.includes('--skip-installers')) {
     console.log('---> Skipping installer creation (--skip-installers flag detected)');

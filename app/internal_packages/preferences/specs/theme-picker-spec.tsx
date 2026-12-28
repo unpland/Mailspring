@@ -35,19 +35,19 @@ describe('ThemePicker', function () {
   it('switches to Automatic when turned on, leaving your light and dark picks', function () {
     const view = renderWith(light);
     fireEvent.click(view.getByRole('switch'));
-    expect(saved).toEqual([['core.theme', 'ui-automatic']]);
+    expect(saved).toEqual([['fork.theme', 'ui-automatic']]);
   });
 
   it('keeps the theme the system was showing when turned off', function () {
     const view = renderWith(automatic, dark);
     fireEvent.click(view.getByRole('switch'));
-    expect(saved).toEqual([['core.theme', 'ui-dark']]);
+    expect(saved).toEqual([['fork.theme', 'ui-dark']]);
   });
 
   it('uses a clicked theme while the switch is off, leaving your light and dark picks', function () {
     const view = renderWith(light);
     clickTheme(view, 'Dark');
-    expect(saved).toEqual([['core.theme', 'ui-dark']]);
+    expect(saved).toEqual([['fork.theme', 'ui-dark']]);
   });
 
   it('changes nothing when a theme is clicked while the switch is on', function () {
@@ -59,12 +59,12 @@ describe('ThemePicker', function () {
   it("sets your light theme from a theme's sun, leaving the theme in use", function () {
     const view = renderWith(automatic, light);
     fireEvent.click(view.getByLabelText('Use Dark when light'));
-    expect(saved).toEqual([['core.appearance.lightThemeName', 'ui-dark']]);
+    expect(saved).toEqual([['fork.lightThemeName', 'ui-dark']]);
   });
 
   it("sets your dark theme from a theme's moon, leaving the theme in use", function () {
     const view = renderWith(automatic, light);
     fireEvent.click(view.getByLabelText('Use Light when dark'));
-    expect(saved).toEqual([['core.appearance.darkThemeName', 'ui-light']]);
+    expect(saved).toEqual([['fork.darkThemeName', 'ui-light']]);
   });
 });

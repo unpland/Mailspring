@@ -1,0 +1,31 @@
+// Rajdhani and Share Tech Mono, both under the SIL Open Font License (see ../fonts).
+.cp-face(@weight) {
+  @font-face {
+    font-family: 'Rajdhani';
+    font-style: normal;
+    font-weight: @weight;
+    src: url('mailspring://ui-cyberpunk/fonts/rajdhani-latin-ext-@{weight}-normal.woff2')
+      format('woff2');
+    unicode-range: U+100-24F, U+2C7, U+2C9, U+2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9;
+  }
+  @font-face {
+    font-family: 'Rajdhani';
+    font-style: normal;
+    font-weight: @weight;
+    src: url('mailspring://ui-cyberpunk/fonts/rajdhani-latin-@{weight}-normal.woff2')
+      format('woff2');
+    unicode-range:
+      U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201E, U+2022, U+2026,
+      U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+  }
+}
+.cp-face(500);
+.cp-face(600);
+.cp-face(700);
+
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('mailspring://ui-cyberpunk/fonts/share-tech-mono-latin-400-normal.woff2') format('woff2');
+}

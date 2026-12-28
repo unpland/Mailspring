@@ -1,0 +1,235 @@
+@import 'ui-variables';
+@import 'hud';
+
+// ============================
+//  Context menus (src/themed-menu.ts)
+// ============================
+
+.themed-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  -webkit-app-region: no-drag;
+}
+
+.themed-menu {
+  .hud-panel(@cp-red-mid; @cp-panel; @cp-cut);
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 190px;
+  max-width: 380px;
+  max-height: ~'calc(100vh - 12px)';
+  overflow-y: auto;
+  padding: 5px 0 9px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75));
+  animation: themed-menu-in 90ms ease-out;
+}
+@keyframes themed-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.themed-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 14px 0 24px;
+  color: @cp-text;
+  font-size: 15px;
+  line-height: 20px;
+  cursor: default;
+
+  .label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .accelerator {
+    .hud-micro();
+    margin-left: 24px;
+    color: @cp-text-faint;
+  }
+
+  &.type-separator {
+    min-height: 1px;
+    margin: 5px 10px;
+    padding: 0;
+    background: @cp-red-line;
+  }
+  &.type-submenu::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin-left: 14px;
+    border: solid @cp-red;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
+  &[aria-checked='true']::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    width: 7px;
+    height: 7px;
+    background: @cp-cyan;
+  }
+  &[aria-disabled] {
+    color: fade(@cp-text-faint, 75%);
+  }
+  &.selected {
+    .hud-selected-row();
+    color: @cp-cyan;
+
+    .accelerator {
+      color: @cp-cyan;
+    }
+    &.type-submenu::after {
+      border-color: @cp-cyan;
+    }
+  }
+}
+
+// ============================
+//  Menus and dropdowns the app draws itself
+// ============================
+
+.menu {
+  .header-container {
+    background: @cp-void;
+    border-bottom: 1px solid @cp-red-line;
+  }
+  .content-container {
+    background: @cp-panel;
+  }
+  .item {
+    font-size: 15px;
+
+    &.divider:not(:empty) {
+      .hud-micro();
+      color: @cp-red;
+    }
+  }
+  .item.selected,
+  .item:active {
+    .hud-selected-row();
+
+    .primary {
+      color: @cp-cyan;
+    }
+    .secondary {
+      color: @cp-text-muted;
+    }
+    img.content-mask {
+      background-color: @cp-cyan;
+    }
+  }
+  .item:not(.active):not(.selected):not(.divider):hover {
+    background: @cp-raised;
+  }
+}
+
+.dropdown-menu .menu,
+.button-dropdown .secondary-items {
+  border: 1px solid @cp-red-mid;
+  background: @cp-panel;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+}
+
+.button-dropdown {
+  .primary-item,
+  .only-item {
+    .hud-label();
+    background: @cp-raised;
+    color: @cp-red;
+    box-shadow: inset 0 0 0 1px @cp-red-dim;
+
+    img.content-mask,
+    img {
+      background-color: @cp-red;
+    }
+  }
+  .secondary-picker {
+    background: @cp-raised;
+    box-shadow: inset 0 0 0 1px @cp-red-dim;
+    margin-left: -1px;
+
+    img {
+      background-color: @cp-red;
+    }
+  }
+  .primary-item:hover,
+  .secondary-picker:hover,
+  .only-item:hover,
+  &.open .secondary-picker {
+    background: @cp-cyan-fill;
+    color: @cp-cyan;
+    box-shadow: inset 0 0 0 1px @cp-cyan;
+
+    img {
+      background-color: @cp-cyan;
+    }
+  }
+
+  &.btn-emphasis {
+    .primary-item,
+    .secondary-picker,
+    .only-item {
+      border: 0;
+      background: @cp-red;
+      color: @cp-on-bright;
+      font-weight: 700;
+      box-shadow: none;
+
+      &::before {
+        display: none;
+      }
+      img {
+        background-color: @cp-on-bright;
+      }
+      &:hover {
+        background: @cp-cyan;
+      }
+    }
+    .secondary-picker {
+      margin-left: 1px;
+      clip-path: polygon(0 0, 100% 0, 100% ~'calc(100% - 7px)', ~'calc(100% - 7px)' 100%, 0 100%);
+    }
+    .only-item {
+      clip-path: polygon(0 0, 100% 0, 100% ~'calc(100% - 7px)', ~'calc(100% - 7px)' 100%, 0 100%);
+    }
+  }
+
+  .secondary-items .menu .item:hover {
+    background: @cp-cyan-fill;
+    color: @cp-cyan;
+  }
+}
+
+.slide-switch {
+  border-radius: 0;
+  background: @cp-void;
+  box-shadow: inset 0 0 0 1px @cp-red-mid;
+
+  .handle {
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 7px;
+    border-radius: 0;
+    background: @cp-red-mid;
+  }
+  &.active {
+    background: @cp-cyan-fill;
+    box-shadow: inset 0 0 0 1px @cp-cyan;
+
+    .handle {
+      left: 13px;
+      background: @cp-cyan;
+    }
+  }
+}

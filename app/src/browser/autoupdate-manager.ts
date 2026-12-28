@@ -17,6 +17,10 @@ const UnsupportedState = 'unsupported';
 const ErrorState = 'error';
 const preferredChannel = 'stable';
 
+// The update server offers official Mailspring releases, not builds of this fork. A constant rather
+// than the `core.updates` preference, because the official app shares our settings.
+const CAN_UPDATE = false;
+
 export default class AutoUpdateManager extends EventEmitter {
   state = IdleState;
   version: string;
@@ -75,6 +79,10 @@ export default class AutoUpdateManager extends EventEmitter {
   };
 
   setupAutoUpdater() {
+    if (!CAN_UPDATE) {
+      this.setState(UnsupportedState);
+      return;
+    }
     if (process.platform === 'win32') {
       const Impl = require('./autoupdate-impl-win32').default;
       autoUpdater = new Impl();
@@ -167,6 +175,7 @@ export default class AutoUpdateManager extends EventEmitter {
   }
 
   check({ hidePopups }: { hidePopups?: boolean } = {}) {
+    if (!CAN_UPDATE) return;
     this.updateFeedURL();
     if (!hidePopups) {
       autoUpdater.once('update-not-available', this.onUpdateNotAvailable);

@@ -48,7 +48,7 @@ Plugins are discovered from these directories in order:
 | macOS | `~/Library/Application Support/Mailspring/` |
 | Windows | `%APPDATA%\Mailspring\` |
 
-In development mode, data is stored separately (e.g., `~/.config/Mailspring-dev/` on Linux).
+In development mode, data is stored separately (e.g., `~/.config/Email App-dev/` on Linux).
 
 ---
 

@@ -1,0 +1,305 @@
+@import 'ui-variables';
+@import 'hud';
+
+// The welcome and account setup window. onboarding.less hard-codes a light page, so its colors are
+// replaced here; package.json's `stylesOnboarding` keeps the window from falling back to Light.
+
+.page-frame {
+  .page,
+  .page.tutorial,
+  .page.authenticate .webview-cover {
+    background: linear-gradient(to bottom, fade(@cp-red, 7%), transparent 260px), @cp-void;
+    color: @cp-text;
+  }
+
+  h1,
+  h2,
+  h4 {
+    .hud-label();
+    color: @cp-red;
+  }
+  h2 {
+    font-size: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  h3,
+  .prompt,
+  .message.empty,
+  .webview-cover .message {
+    color: @cp-text-muted;
+  }
+  .message.error,
+  .message.error a {
+    color: @cp-red;
+  }
+  a {
+    color: @cp-cyan;
+  }
+
+  .back {
+    .hud-button();
+    img {
+      filter: invert(1);
+    }
+  }
+
+  input:not([type='checkbox'], [type='radio']),
+  select {
+    border: 1px solid @cp-red-dim;
+    border-radius: 0;
+    background: @cp-panel;
+    color: @cp-text;
+
+    &:hover {
+      border-color: @cp-red-mid;
+    }
+    &:focus {
+      border-color: @cp-cyan;
+      background: @cp-cyan-fill;
+      box-shadow: none;
+      outline: none;
+    }
+    &:disabled {
+      background: @cp-bg;
+      color: @cp-text-faint;
+    }
+    &.error {
+      border-color: @cp-red;
+      box-shadow: inset 3px 0 0 @cp-red;
+    }
+    &::placeholder {
+      color: @cp-text-faint;
+    }
+  }
+  label {
+    .hud-label();
+    font-size: 13px;
+    color: @cp-red;
+  }
+  // Sentences rather than field names.
+  label.checkbox,
+  label[for='subscribe-check'] {
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 14px;
+    color: @cp-text;
+  }
+}
+
+// ============================
+//  Choosing a provider
+// ============================
+
+.page.account-choose {
+  .provider {
+    .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+    transition: none;
+
+    &:hover {
+      .hud-panel(@cp-cyan; @cp-cyan-fill; @cp-cut);
+
+      .provider-name {
+        color: @cp-cyan;
+      }
+    }
+  }
+  .provider-name {
+    .hud-label();
+    // Narrow enough for "Outlook.com / Hotmail" to stay on one line.
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: @cp-text;
+  }
+  .cloud-sync-note {
+    color: @cp-text-muted;
+  }
+}
+
+.page.account-setup {
+  .col {
+    border-left-color: @cp-red-line;
+  }
+  .col-heading {
+    .hud-label();
+    color: @cp-cyan;
+  }
+  .shared-mailbox-confirmation {
+    .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut-small);
+    color: @cp-text;
+
+    strong {
+      color: @cp-cyan;
+    }
+  }
+  &.AccountIMAPSettingsForm {
+    .footer {
+      background: @cp-void;
+    }
+    .dav-row {
+      border-top-color: @cp-red-line;
+    }
+  }
+  &.AccountCertificatePage {
+    .certificate {
+      .hud-panel(@cp-amber; @cp-panel; @cp-cut);
+    }
+    .certificate-servers,
+    dd {
+      color: @cp-text;
+    }
+    .certificate-servers strong {
+      color: @cp-cyan;
+    }
+    .certificate-problems {
+      color: @cp-red;
+    }
+    dt {
+      color: @cp-text-faint;
+    }
+    .fingerprint {
+      font-family: @cp-font-micro;
+    }
+  }
+}
+
+.page-frame .appearance-mode {
+  .hud-panel(@cp-red-dim; @cp-panel; @cp-cut);
+  color: @cp-text-muted;
+
+  img {
+    background-color: @cp-red-mid;
+  }
+  &.active {
+    .hud-panel(@cp-cyan; @cp-cyan-fill; @cp-cut);
+    color: @cp-cyan;
+
+    img {
+      background-color: @cp-cyan;
+    }
+  }
+}
+
+// ============================
+//  Welcome and the tour
+// ============================
+
+.page.tutorial {
+  .tour-frame {
+    // A horizon line over a receding grid.
+    background: linear-gradient(to bottom, transparent 0 58%, fade(@cp-red, 24%) 58%, transparent 80%),
+      linear-gradient(@cp-red-line 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+      linear-gradient(to right, @cp-red-line 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+      radial-gradient(circle at 50% 58%, #4a1517, @cp-void 70%);
+    box-shadow: 0 1px 0 @cp-red-dim;
+
+    .tour-window {
+      border-radius: 0 !important;
+      background: @cp-void;
+      box-shadow: 0 0 0 3px @cp-red, 0 0 90px fade(@cp-red, 45%);
+
+      // The tour's pictures show the light theme: this turns them dark and tints them.
+      img {
+        filter: invert(1) hue-rotate(180deg) brightness(0.92);
+      }
+      // Reverses that filter over the photo and the portrait in tour-mail@2x.webp, which would
+      // otherwise look like negatives.
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity ease-in-out 350ms;
+        backdrop-filter: brightness(1.087) hue-rotate(180deg) invert(1);
+        clip-path: polygon(
+          42.71% 36.14%,
+          66.32% 36.14%,
+          66.32% 65.11%,
+          42.71% 65.11%,
+          42.71% 36.14%,
+          89.1% 16.02%,
+          91.74% 16.02%,
+          91.74% 20.34%,
+          89.1% 20.34%,
+          89.1% 16.02%
+        );
+      }
+      &:has(img.visible[src*='tour-mail'])::before {
+        opacity: 1;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: @cp-red;
+        mix-blend-mode: soft-light;
+        opacity: 0.45;
+      }
+    }
+    .tour-spotlight {
+      border-radius: 0;
+      box-shadow: 0 0 0 1px @cp-cyan, 0 0 0 2000px fade(@cp-void, 0%);
+    }
+    .tour-spotlight.visible {
+      box-shadow: 0 0 0 1px @cp-cyan, 0 0 0 2000px fade(@cp-void, 62%);
+    }
+    .tour-click {
+      border-color: @cp-cyan;
+      border-radius: 0;
+      background: fade(@cp-cyan, 30%);
+    }
+  }
+
+  .tour-text {
+    h2 {
+      color: @cp-red;
+    }
+    p {
+      font-family: @cp-font-reading;
+      color: @cp-text;
+    }
+  }
+
+  .tour-steps {
+    border-radius: 0;
+    background: fade(@cp-void, 85%);
+    box-shadow: 0 0 0 1px @cp-red-dim;
+    backdrop-filter: none;
+
+    button {
+      border-radius: 0;
+      background: @cp-red-mid;
+    }
+    button.active {
+      background: @cp-cyan;
+    }
+  }
+
+  .welcome-icon {
+    color: @cp-red;
+    opacity: 0.75;
+  }
+  .welcome-icon-art {
+    // The art is near-white; this brings it to the skin's red.
+    filter: brightness(0) saturate(100%) invert(48%) sepia(68%) saturate(2100%) hue-rotate(330deg)
+      brightness(103%);
+  }
+  .welcome-title {
+    .hud-label();
+    font-size: 32px;
+    letter-spacing: 0.1em;
+    color: @cp-cyan;
+    text-shadow: 0 0 18px fade(@cp-cyan, 45%);
+  }
+}
+
+.page.welcome,
+.page.tutorial {
+  .footer {
+    border-top: 1px solid @cp-red-dim;
+    background: @cp-bg;
+  }
+}

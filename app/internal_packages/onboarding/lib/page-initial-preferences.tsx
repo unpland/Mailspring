@@ -124,7 +124,11 @@ class InitialPreferencesOptions extends React.Component<
         </div>
         <div
           key="divider"
-          style={{ marginLeft: 20, marginRight: 20, borderLeft: '1px solid #ccc' }}
+          style={{
+            marginLeft: 20,
+            marginRight: 20,
+            borderLeft: '1px solid rgba(128, 128, 128, 0.4)',
+          }}
         />
         <div style={{ flex: 1 }}>
           <p>

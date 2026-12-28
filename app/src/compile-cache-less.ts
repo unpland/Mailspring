@@ -4,6 +4,7 @@ import LessCache from 'less-cache';
 import rtlcss from 'rtlcss';
 
 import { isRTL } from './intl';
+import { LESS_CACHE_DIRNAME } from './theme-config';
 
 // {LessCache} wrapper used by {ThemeManager} to read stylesheets.
 export default class LessCompileCache {
@@ -17,7 +18,7 @@ export default class LessCompileCache {
     ];
 
     this.cache = new LessCache({
-      cacheDir: path.join(configDirPath, 'compile-cache', isRTL ? 'less-rtl' : 'less'),
+      cacheDir: path.join(configDirPath, LESS_CACHE_DIRNAME, isRTL ? 'less-rtl' : 'less'),
       fallbackDir: path.join(resourcePath, 'less-compile-cache'),
       importPaths: importPaths.concat(this.lessSearchPaths),
       resourcePath: resourcePath,

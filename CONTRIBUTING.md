@@ -111,12 +111,12 @@ to go back to the prebuilt binary.
 ### App Data
 
 When you're running Mailspring with `npm start`, it runs with the `--dev` flag
-and user data is located in a `Mailspring-dev` folder alongside the regular
+and user data is located in a `Email App-dev` folder alongside the regular
 settings folder:
 
-- Mac: `~/Library/Application Support/Mailspring-dev`
-- Windows: `C:\Users\<you>\AppData\Roaming\Mailspring-dev`
-- Linux: `~/.config/Mailspring-dev/`
+- Mac: `~/Library/Application Support/Email App-dev`
+- Windows: `C:\Users\<you>\AppData\Roaming\Email App-dev`
+- Linux: `~/.config/Email App-dev/`
 
 ### Developer Tools
 

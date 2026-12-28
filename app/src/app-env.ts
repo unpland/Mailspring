@@ -6,6 +6,7 @@ import { ipcRenderer } from 'electron';
 import { Emitter } from 'event-kit';
 import { mapSourcePosition } from 'source-map-support';
 import { localized, isRTL, initializeLocalization } from './intl';
+import { installThemedNativeUI } from './themed-native-ui';
 
 import { APIError } from './flux/errors';
 import WindowEventHandler from './window-event-handler';
@@ -102,6 +103,7 @@ export default class AppEnvConstructor {
       safeMode,
     });
     this.themes.activateThemePackage();
+    if (!specMode) installThemedNativeUI();
 
     this.spellchecker = require('./spellchecker').default;
     this.menu = new MenuManager({ resourcePath });

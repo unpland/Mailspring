@@ -1,5 +1,5 @@
 # Seeds fake open-tracking / link-tracking metadata onto real sent messages in the dev mailbox
-# so the Activity views have something to show. Run from ~/Library/Application Support/Mailspring-dev
+# so the Activity views have something to show. Run from ~/Library/Application Support/Mailspring Cyberpunk-dev
 # with the app AND its mailsync processes stopped (pkill -f "app/mailsync --mode sync"), after
 # backing up edgehill.db. Edit the account addresses and link URLs below.
 import json, random, sqlite3, re, time

@@ -1,0 +1,188 @@
+// Controls every screen uses: buttons, fields, checkboxes, scrollbars, tags.
+
+// `body` outranks the platforms' own fonts and button fills.
+body,
+body mailspring-workspace {
+  font-family: @font-family;
+}
+
+::selection {
+  background: @cp-cyan-dim;
+  color: #ffffff;
+}
+
+// ============================
+//  Buttons
+// ============================
+
+body .btn:not(.btn-toolbar) {
+  .hud-button();
+  font-size: 14px;
+
+  &.btn-emphasis,
+  &.btn-danger {
+    .hud-button-solid();
+    // Core's gradient underlay.
+    &::before {
+      display: none;
+    }
+  }
+  &.btn-action {
+    .hud-button-solid(@cp-green);
+  }
+  &.btn-disabled,
+  &:disabled {
+    .hud-panel(@cp-red-line; @cp-bg; @cp-cut-small);
+    color: @cp-text-faint;
+    opacity: 1;
+  }
+}
+
+.btn:focus-visible {
+  outline: 1px solid @cp-cyan;
+  outline-offset: 2px;
+}
+
+// ============================
+//  Fields
+// ============================
+
+textarea,
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']) {
+  caret-color: @cp-cyan;
+
+  &::placeholder {
+    color: @cp-text-faint;
+  }
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px @cp-cyan-dim;
+  }
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  color-scheme: dark;
+  accent-color: @cp-cyan;
+}
+
+select {
+  color-scheme: dark;
+}
+
+// The app's own arrow is 8px wide and thins out to a dot. Its size, position
+// and zoom are set inline.
+.text-select img.content-mask,
+.view-select img.content-mask {
+  width: 12px !important;
+  height: 8px !important;
+  zoom: 1 !important;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='black' stroke-width='2'><path d='M1.5 1.5L6 6L10.5 1.5'/></svg>")
+    center ~'/' contain no-repeat !important;
+}
+.view-select img.content-mask {
+  right: 10px !important;
+}
+.text-select {
+  select {
+    padding-right: 20px;
+  }
+  img.content-mask {
+    background-color: @cp-cyan;
+  }
+}
+
+// ============================
+//  Scrollbars
+// ============================
+
+::-webkit-scrollbar-thumb,
+.scrollbar-track .scrollbar-handle {
+  background: @cp-red-dim;
+  border: 0;
+  border-radius: 0;
+}
+.scrollbar-track {
+  padding: 3px 2px 3px 5px;
+
+  &.dragging .scrollbar-handle {
+    background: @cp-cyan;
+    border: 0;
+  }
+}
+
+.scroll-tooltip {
+  .hud-micro();
+  .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut-small);
+  color: @cp-cyan;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+// ============================
+//  Tags, labels and tooltips
+// ============================
+
+.tag {
+  .hud-micro();
+  padding: 1px 6px;
+  background: transparent;
+  color: @cp-text-muted;
+  box-shadow: inset 0 0 0 1px @cp-red-dim;
+}
+.tag-success {
+  color: @cp-green;
+  box-shadow: inset 0 0 0 1px fade(@cp-green, 45%);
+}
+.tag-warning {
+  color: @cp-amber;
+  box-shadow: inset 0 0 0 1px fade(@cp-amber, 45%);
+}
+.tag-error {
+  color: @cp-red;
+  box-shadow: inset 0 0 0 1px fade(@cp-red, 55%);
+}
+
+// The inline label colors are made for light themes, so only the hue is kept.
+.mail-label {
+  .hud-micro();
+  position: relative;
+  line-height: 18px;
+  border-radius: 0;
+  color: hsl(var(--label-hue), 85%, 70%) !important;
+  background: transparent !important;
+  box-shadow:
+    inset 2px 0 0 currentColor,
+    inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent) !important;
+
+  .x {
+    background-color: currentColor !important;
+  }
+}
+
+.nav-rail-tooltip {
+  .hud-panel(@cp-cyan-mid; @cp-cyan-fill; @cp-cut-small);
+  color: @cp-text;
+
+  .nav-rail-tooltip-title {
+    .hud-label();
+    color: @cp-cyan;
+  }
+}
+
+.item-count-box {
+  .hud-micro();
+}
+
+// ============================
+//  Images drawn for light themes
+// ============================
+
+.thread-icon:not(.thread-icon-unread):not(.thread-icon-star),
+img.content-dark,
+img.content-light {
+  filter: invert(100%);
+}

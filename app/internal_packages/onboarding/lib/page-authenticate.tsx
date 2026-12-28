@@ -4,6 +4,9 @@ import { MailspringAPIRequest, IdentityAuthResponse } from 'mailspring-exports';
 import { Webview } from 'mailspring-component-kit';
 import * as OnboardingActions from './onboarding-actions';
 
+// A theme restyles the Mailspring ID pages by shipping this stylesheet.
+const IDENTITY_STYLESHEET = 'identity-page.less';
+
 export default class AuthenticatePage extends React.Component<{ account?: object }> {
   static displayName = 'AuthenticatePage';
 
@@ -12,6 +15,11 @@ export default class AuthenticatePage extends React.Component<{ account?: object
       version: AppEnv.getVersion(),
       skipSupported: true,
     })}`;
+  }
+
+  _css() {
+    const stylesheet = AppEnv.themes.activeThemeStylesheetPath(IDENTITY_STYLESHEET);
+    return stylesheet ? AppEnv.themes.cssContentsOfStylesheet(stylesheet) : undefined;
   }
 
   _onDidFinishLoad = async (webview: Electron.WebviewTag) => {
@@ -36,7 +44,7 @@ export default class AuthenticatePage extends React.Component<{ account?: object
   render() {
     return (
       <div className="page authenticate">
-        <Webview src={this._src()} onDidFinishLoad={this._onDidFinishLoad} />
+        <Webview src={this._src()} css={this._css()} onDidFinishLoad={this._onDidFinishLoad} />
       </div>
     );
   }

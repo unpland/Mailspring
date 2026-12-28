@@ -1,0 +1,205 @@
+// The window's frame: toolbar, window buttons, navigation rail, column edges.
+@import 'ui-variables';
+@import 'hud';
+
+// ============================
+//  Surfaces
+// ============================
+
+// `body` outranks each platform's own toolbar surface, focused and blurred.
+body .sheet-container .sheet-toolbar .sheet-toolbar-container,
+body .sheet-container .nav-rail-frame {
+  background: @cp-void;
+  color: @cp-red;
+}
+
+body .sheet-container .sheet-toolbar {
+  border-bottom: 1px solid @cp-red-line;
+  box-shadow: none;
+}
+
+.sheet {
+  background-color: @cp-bg;
+}
+
+.nav-rail-content {
+  margin: 0;
+  border: 1px solid @cp-red-dim;
+  border-width: 1px 0 0 1px;
+  border-radius: 0;
+}
+
+.flexbox-handle-horizontal div {
+  box-shadow: 0.5px 0 0 @cp-red-dim;
+}
+.flexbox-handle-horizontal:hover div {
+  box-shadow: 1px 0 0 @cp-cyan-mid;
+}
+
+// ============================
+//  Toolbar
+// ============================
+
+body .sheet-container .sheet-toolbar {
+  .btn.btn-toolbar {
+    .hud-button(@cp-red-dim; @cp-panel);
+    font-size: 14px;
+
+    &.btn-disabled {
+      .hud-panel(@cp-red-line; @cp-void; @cp-cut-small);
+      opacity: 0.55;
+    }
+    // Blurred windows fade these images.
+    img {
+      opacity: 1;
+    }
+  }
+
+  // One frame around the group, and a line between its buttons.
+  .button-group {
+    .hud-panel(@cp-red-dim; @cp-panel; @cp-cut-small);
+
+    .btn.btn-toolbar {
+      height: 100%;
+      background: transparent;
+      border: 0;
+      border-image: none;
+
+      &:not(:first-child) {
+        border-left: 1px solid @cp-red-line;
+      }
+      &:hover {
+        background: @cp-cyan-fill;
+      }
+      &:active {
+        background: @cp-cyan-dim;
+      }
+    }
+  }
+
+  .btn.btn-toolbar.item-compose {
+    .hud-button-solid();
+
+    svg {
+      color: inherit;
+      opacity: 1;
+    }
+  }
+
+  .btn-ghost,
+  .btn-bare {
+    border-radius: 0;
+
+    img.content-mask {
+      background-color: @cp-red;
+    }
+    &:hover {
+      background: @cp-cyan-fill;
+
+      img.content-mask {
+        background-color: @cp-cyan;
+      }
+    }
+  }
+  .btn-ghost[aria-pressed='true'] img.content-mask {
+    background-color: @cp-cyan;
+  }
+
+  .item-container .window-title,
+  .item-back .item-back-title {
+    .hud-label();
+    color: @cp-red;
+  }
+  .item-back:hover {
+    .item-back-title {
+      color: @cp-cyan;
+    }
+    img.content-mask {
+      background-color: @cp-cyan;
+    }
+  }
+
+  .selection-bar .absolute .inner {
+    background: @cp-void;
+
+    .centered {
+      .hud-label();
+      color: @cp-cyan;
+    }
+  }
+}
+
+// Square lamps, in the usual order and colors.
+body.platform-darwin .toolbar-window-controls button:is(.close, .minimize, .maximize),
+body.platform-linux .toolbar-window-controls button:is(.close, .minimize, .maximize) {
+  width: 12px;
+  height: 12px;
+  margin: 4px 5px;
+  border-radius: 0;
+  background-image: none;
+  box-shadow:
+    0 0 0 1px @cp-void,
+    0 0 0 2px @cp-red-dim;
+
+  &.close {
+    background-color: @cp-red;
+  }
+  &.minimize {
+    background-color: @cp-amber;
+  }
+  &.maximize {
+    background-color: @cp-green;
+  }
+  &:hover {
+    box-shadow:
+      0 0 0 1px @cp-void,
+      0 0 0 2px @cp-cyan;
+  }
+}
+body.is-blurred .sheet-toolbar .toolbar-window-controls button:is(.close, .minimize, .maximize) {
+  background-color: @cp-red-line;
+}
+
+// ============================
+//  Navigation rail
+// ============================
+
+.nav-rail {
+  padding-top: 8px;
+
+  .nav-rail-item {
+    border-radius: 0;
+
+    img.content-mask,
+    .view-icon {
+      background-color: @cp-red;
+    }
+    &:hover {
+      background: @cp-raised;
+    }
+    &.active {
+      .hud-brackets(@cp-cyan; 7px);
+      background: @cp-cyan-fill;
+      box-shadow: none;
+
+      img.content-mask,
+      .view-icon {
+        background-color: @cp-cyan;
+      }
+    }
+    .nav-rail-item-badge {
+      .hud-micro();
+      border-radius: 0;
+      background: @cp-yellow;
+      color: @cp-on-bright;
+      line-height: 15px;
+      box-shadow: 0 0 0 1px @cp-void;
+    }
+    .nav-rail-monogram {
+      border-radius: 0;
+    }
+  }
+  .nav-rail-section::before {
+    border-top-color: @cp-red-dim;
+  }
+}

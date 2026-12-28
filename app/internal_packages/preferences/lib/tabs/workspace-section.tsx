@@ -169,13 +169,6 @@ const WorkspaceSection = (props: {
         config={props.config}
       />
 
-      {!process.env.SNAP && (
-        <ConfigSchemaItem
-          configSchema={props.configSchema.properties.updates.properties.checkAutomatically}
-          keyPath="core.updates.checkAutomatically"
-          config={props.config}
-        />
-      )}
       {props.children}
     </SettingsGroup>
   );

@@ -15,7 +15,8 @@ import { FsUtils } from 'mailspring-exports';
 // app (it is on by default; no fuses are configured in build.js). Disabling
 // it would silently break every existing Claude Desktop registration.
 
-const ENTRY_NAME = 'mailspring';
+// Distinct from the 'mailspring' entry an official Mailspring install registers.
+const ENTRY_NAME = 'mailspring-cyberpunk';
 
 interface McpServerEntry {
   command: string;

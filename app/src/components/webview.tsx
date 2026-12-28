@@ -73,8 +73,25 @@ class InitialLoadingCover extends React.Component<
   }
 }
 
+// A page's Content-Security-Policy can refuse the data: fonts in our CSS, but it doesn't apply to
+// fonts built from bytes, so this script adds them that way. LESS's data-uri() writes the
+// declarations this reads.
+function scriptAddingInlineFonts(css: string) {
+  const fonts = (css.match(/@font-face\s*{[^}]*}/g) || []).map((rule) => ({
+    family: /font-family:\s*['"]?([^'";]+)/.exec(rule)?.[1],
+    weight: /font-weight:\s*(\w+)/.exec(rule)?.[1] || 'normal',
+    base64: /url\(['"]?data:[^,]*;base64,([^'")]+)/.exec(rule)?.[1],
+  }));
+  return `for (const { family, weight, base64 } of ${JSON.stringify(fonts)}) {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    document.fonts.add(new FontFace(family, bytes, { weight }));
+  }`;
+}
+
 type WebviewProps = {
   src?: string;
+  /** Added to every page the webview loads, with any fonts it inlines as data: URLs. */
+  css?: string;
   onDidFinishLoad?: (...args: any[]) => any;
 };
 type WebviewState = {
@@ -123,11 +140,15 @@ export default class Webview extends React.Component<WebviewProps, WebviewState>
       'did-finish-load': this._webviewDidFinishLoad,
       'did-frame-navigate': this._webviewDidFrameNavigate,
       'console-message': this._onConsoleMessage,
+      'dom-ready': this._webviewDomReady,
       'new-window': this._onNewWindow,
 
       // Workaround: When a webview changes pages, it's focus state seems to get out of
       // sync and the text insertion cursor disappears until you blur it and focus it again.
-      'did-navigate': () => webview.blur(),
+      'did-navigate': () => {
+        webview.blur();
+        this._hideUntilStyled(webview);
+      },
     };
     for (const event of Object.keys(listeners)) {
       webview.removeEventListener(event, listeners[event]);
@@ -155,6 +176,23 @@ export default class Webview extends React.Component<WebviewProps, WebviewState>
       shell.openExternal(e.message);
     }
     console.log('Guest page logged a message:', e.message);
+  };
+
+  // CSS can only be added once the page's DOM is ready, so the page stays hidden until then rather
+  // than flashing its own colors.
+  _hideUntilStyled(webview: Electron.WebviewTag) {
+    if (this.props.css) webview.style.opacity = '0';
+  }
+
+  _webviewDomReady = async () => {
+    if (!this._mounted || !this.props.css) return;
+    const webview = ReactDOM.findDOMNode(this.refs.webview) as Electron.WebviewTag;
+    try {
+      await webview.insertCSS(this.props.css);
+      await webview.executeJavaScript(scriptAddingInlineFonts(this.props.css));
+    } finally {
+      webview.style.opacity = '';
+    }
   };
 
   _webviewDidFrameNavigate = ({
