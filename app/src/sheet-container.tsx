@@ -4,6 +4,7 @@ import { localized, WorkspaceStore } from 'mailspring-exports';
 
 import Sheet from './sheet';
 import Toolbar from './sheet-toolbar';
+import { beginToolbarDrag } from './toolbar-drag';
 import { Flexbox } from './components/flexbox';
 import { InjectedComponentSet } from './components/injected-component-set';
 import { NavRail } from './components/nav-rail';
@@ -117,6 +118,10 @@ export default class SheetContainer extends React.Component<
     this._lastToolbarClickTime = Date.now();
   };
 
+  _onToolbarMouseDown = (e: React.MouseEvent<HTMLElement>) => {
+    if (process.platform === 'darwin') beginToolbarDrag(e.nativeEvent);
+  };
+
   _toolbarContainerElement() {
     const { toolbar } = AppEnv.getLoadSettings();
     if (!toolbar) {
@@ -141,6 +146,7 @@ export default class SheetContainer extends React.Component<
         aria-label={localized('Application toolbar')}
         style={{ order: 0, zIndex: 3 }}
         onClick={this._onToolbarDoubleClick}
+        onMouseDownCapture={this._onToolbarMouseDown}
       >
         <div {...inertWhenStacked(this.state.stack.length > 1)}>{components[0]}</div>
         <TransitionGroup component={null} childFactory={this._transitionChild}>
