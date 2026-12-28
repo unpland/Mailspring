@@ -48,7 +48,7 @@
   color: mix(@cp-text-faint, @cp-text-muted);
 
   &.cur-month {
-    color: #ffffff;
+    color: @cp-text-strong;
   }
 }
 .calendar-source-list .mini-month-view .day-grid .day.today {
@@ -119,7 +119,7 @@
       color: @cp-text-faint;
     }
     .event-column.weekend {
-      background: fade(@cp-red, 3%);
+      background: fade(@cp-glow, 3%);
     }
     .event-grid-bg-wrap .cursor {
       background: fade(@cp-cyan, 10%);
@@ -337,7 +337,7 @@
     font-size: 20px;
     font-weight: 600;
     line-height: 24px;
-    background: linear-gradient(to right, fade(@cp-red, 14%), transparent 80%);
+    background: linear-gradient(to right, fade(@cp-glow, 14%), transparent 80%);
     color: @cp-cyan;
   }
   .event-panel-icon {

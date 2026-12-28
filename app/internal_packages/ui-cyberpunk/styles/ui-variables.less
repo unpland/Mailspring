@@ -23,6 +23,8 @@
 @cp-cyan-mid: #2b9aa3;
 @cp-cyan-dim: #155259;
 @cp-cyan-fill: #0c2a2f;
+// A link under the pointer.
+@cp-cyan-bright: #b4fbff;
 
 // Status, used sparingly.
 @cp-yellow: #f7e14b;
@@ -34,8 +36,43 @@
 @cp-text: #dcebec;
 @cp-text-muted: #9fb0b2;
 @cp-text-faint: #7f8d8f;
-// On solid red, cyan, yellow or green.
+// Subjects of unread and selected mail, and text on a selection.
+@cp-text-strong: #ffffff;
+// On solid red, cyan, amber or green.
 @cp-on-bright: #0a0505;
+@cp-on-yellow: @cp-on-bright;
+
+//=========================== Dark or light ============================//
+// What else differs between this theme and ui-cyberpunk-light, which replaces these values and
+// the palette and takes everything else from here.
+
+// How the browser draws its own checkboxes, menus and scrollbars.
+@cp-scheme: dark;
+// Tints and glows over large areas.
+@cp-glow: @cp-red;
+@cp-shadow: #000000;
+@cp-scanline: #000000;
+@cp-amber-fill: #1e1510;
+@cp-dialog-fill: @cp-raised;
+// Fields to type in.
+@cp-well: @cp-void;
+@cp-star-line: @cp-yellow;
+// The glow behind the welcome window's horizon.
+@cp-horizon: #4a1517;
+// Email labels keep their own hue.
+@cp-label-lightness: 70%;
+
+// Images drawn for light themes: icons, and screenshots of the app. The last one reverses the
+// screenshot filter over a photo.
+@cp-image-filter: invert(100%);
+@cp-screenshot-filter: invert(1) hue-rotate(180deg) brightness(0.92);
+@cp-screenshot-unfilter: brightness(1.087) hue-rotate(180deg) invert(1);
+// Brings the near-white welcome art to @cp-red.
+@cp-art-filter: brightness(0) saturate(100%) invert(48%) sepia(68%) saturate(2100%)
+  hue-rotate(330deg) brightness(103%);
+
+// Inlined fonts, relative to the theme's stylesheets.
+@cp-fonts: '../fonts';
 
 //================================ Type ================================//
 
@@ -110,17 +147,17 @@
 @text-color-heading: @cp-red;
 @text-color-selected: @cp-cyan;
 @text-color-link: @cp-cyan;
-@text-color-link-hover: #b4fbff;
-@text-color-link-active: #b4fbff;
+@text-color-link-hover: @cp-cyan-bright;
+@text-color-link-active: @cp-cyan-bright;
 @text-color-link-email-page: #0b6b78;
 @text-color-search-match: @cp-yellow;
 @text-color-search-current-match: @cp-amber;
 
-@standard-shadow-color: rgba(0, 0, 0, 0.6);
+@standard-shadow-color: fade(@cp-shadow, 60%);
 @shadow-border: 0 0 0 1px @cp-red-dim;
 @popover-shadow:
   0 0 0 1px @cp-red-mid,
-  0 10px 30px rgba(0, 0, 0, 0.75);
+  0 10px 30px fade(@cp-shadow, 75%);
 @modal-backdrop-color: fade(@cp-void, 78%);
 
 @btn-border-color: @cp-red-dim;
@@ -138,7 +175,7 @@
 @dropdown-default-text-color: @cp-text;
 @dropdown-default-border-color: @cp-red-mid;
 
-@input-bg: @cp-void;
+@input-bg: @cp-well;
 @input-bg-disabled: @cp-bg;
 @input-border-color: @cp-red-dim;
 @input-font-size: 15px;

@@ -8,7 +8,7 @@
   .page,
   .page.tutorial,
   .page.authenticate .webview-cover {
-    background: linear-gradient(to bottom, fade(@cp-red, 7%), transparent 260px), @cp-void;
+    background: linear-gradient(to bottom, fade(@cp-glow, 7%), transparent 260px), @cp-void;
     color: @cp-text;
   }
 
@@ -40,7 +40,7 @@
   .back {
     .hud-button();
     img {
-      filter: invert(1);
+      filter: @cp-image-filter;
     }
   }
 
@@ -188,20 +188,20 @@
 .page.tutorial {
   .tour-frame {
     // A horizon line over a receding grid.
-    background: linear-gradient(to bottom, transparent 0 58%, fade(@cp-red, 24%) 58%, transparent 80%),
+    background: linear-gradient(to bottom, transparent 0 58%, fade(@cp-glow, 24%) 58%, transparent 80%),
       linear-gradient(@cp-red-line 1px, transparent 1px) 0 0 ~'/' 30px 30px,
       linear-gradient(to right, @cp-red-line 1px, transparent 1px) 0 0 ~'/' 30px 30px,
-      radial-gradient(circle at 50% 58%, #4a1517, @cp-void 70%);
+      radial-gradient(circle at 50% 58%, @cp-horizon, @cp-void 70%);
     box-shadow: 0 1px 0 @cp-red-dim;
 
     .tour-window {
       border-radius: 0 !important;
       background: @cp-void;
-      box-shadow: 0 0 0 3px @cp-red, 0 0 90px fade(@cp-red, 45%);
+      box-shadow: 0 0 0 3px @cp-red, 0 0 90px fade(@cp-glow, 45%);
 
-      // The tour's pictures show the light theme: this turns them dark and tints them.
+      // The tour's pictures show the light theme: this fits them to the palette.
       img {
-        filter: invert(1) hue-rotate(180deg) brightness(0.92);
+        filter: @cp-screenshot-filter;
       }
       // Reverses that filter over the photo and the portrait in tour-mail@2x.webp, which would
       // otherwise look like negatives.
@@ -212,7 +212,7 @@
         z-index: 1;
         opacity: 0;
         transition: opacity ease-in-out 350ms;
-        backdrop-filter: brightness(1.087) hue-rotate(180deg) invert(1);
+        backdrop-filter: @cp-screenshot-unfilter;
         clip-path: polygon(
           42.71% 36.14%,
           66.32% 36.14%,
@@ -284,8 +284,7 @@
   }
   .welcome-icon-art {
     // The art is near-white; this brings it to the skin's red.
-    filter: brightness(0) saturate(100%) invert(48%) sepia(68%) saturate(2100%) hue-rotate(330deg)
-      brightness(103%);
+    filter: @cp-art-filter;
   }
   .welcome-title {
     .hud-label();

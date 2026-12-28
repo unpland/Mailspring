@@ -2,7 +2,7 @@
 @import 'hud';
 
 .fixed-popover-container {
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.8));
+  filter: drop-shadow(0 12px 22px fade(@cp-shadow, 80%));
 
   &.popout {
     animation: hud-popover-in 130ms ease-out;
@@ -44,7 +44,7 @@
 .send-reminders-popover .menu .header-container {
   .hud-label();
   padding: 5px 12px;
-  background: linear-gradient(to right, fade(@cp-red, 16%), transparent 70%), @cp-void;
+  background: linear-gradient(to right, fade(@cp-glow, 16%), transparent 70%), @cp-void;
   color: @cp-red;
   font-size: 13px;
 }
@@ -142,7 +142,7 @@
   border: 1px solid @cp-red-mid;
   border-radius: 0;
   background: @cp-panel;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 8px 20px fade(@cp-shadow, 75%);
 }
 .settings-callout::before {
   border-color: @cp-red-mid;

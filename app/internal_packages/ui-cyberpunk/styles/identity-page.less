@@ -12,7 +12,7 @@
   @font-face {
     font-family: 'Rajdhani';
     font-weight: @weight;
-    src: data-uri('font/woff2;base64', '../fonts/rajdhani-latin-@{weight}-normal.woff2')
+    src: data-uri('font/woff2;base64', '@{cp-fonts}/rajdhani-latin-@{weight}-normal.woff2')
       format('woff2');
   }
 }
@@ -28,11 +28,11 @@
 .identity-page() {
   // Drawn on the root, because the body can be shorter than the window.
   background:
-    linear-gradient(to bottom, fade(@cp-red, 7%), transparent 260px),
-    linear-gradient(fade(@cp-red, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
-    linear-gradient(to right, fade(@cp-red, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+    linear-gradient(to bottom, fade(@cp-glow, 7%), transparent 260px),
+    linear-gradient(fade(@cp-glow, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
+    linear-gradient(to right, fade(@cp-glow, 5%) 1px, transparent 1px) 0 0 ~'/' 30px 30px,
     @cp-void;
-  color-scheme: dark;
+  color-scheme: @cp-scheme;
 
   body {
     background: transparent;
@@ -73,9 +73,8 @@
 
   .icons-background .icon,
   form.main img {
-    // The art is light; this brings it to the skin's red, as in the tour.
-    filter: brightness(0) saturate(100%) invert(48%) sepia(68%) saturate(2100%) hue-rotate(330deg)
-      brightness(103%);
+    // The art is light; this brings it to the skin's red.
+    filter: @cp-art-filter;
   }
 
   .group,

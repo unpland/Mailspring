@@ -68,7 +68,7 @@
     margin: 1px 5px 1px 1px;
     background: @cp-cyan-dim;
     box-shadow: inset 0 0 0 1px @cp-cyan;
-    color: #ffffff;
+    color: @cp-text-strong;
 
     .action,
     .secondary,
@@ -97,7 +97,7 @@ body.is-blurred .tokenizing-field .token:not(.invalid) {
   border: 1px solid @cp-cyan-mid;
   border-radius: 0;
   background: @cp-panel;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 10px 22px fade(@cp-shadow, 80%);
 }
 
 // Names and addresses keep their own case.
@@ -180,7 +180,7 @@ body.is-blurred .tokenizing-field .token:not(.invalid) {
   .dropdown {
     border: 1px solid @cp-red-mid;
     background: @cp-panel;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 8px 20px fade(@cp-shadow, 75%);
   }
 }
 

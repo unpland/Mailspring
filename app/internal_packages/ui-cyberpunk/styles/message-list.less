@@ -80,7 +80,7 @@
         color: @cp-text-faint;
       }
       .collapsed-attachment {
-        filter: invert(1);
+        filter: @cp-image-filter;
       }
     }
   }
@@ -153,7 +153,7 @@
   }
 
   .footer-reply-area-wrap {
-    .hud-panel(@cp-red-dim; @cp-void; 14px);
+    .hud-panel(@cp-red-dim; @cp-well; 14px);
     margin-top: 8px;
     color: @cp-red;
 
@@ -206,7 +206,7 @@
   // Bright yellow behind pale text otherwise.
   search-match,
   .search-match {
-    color: @cp-on-bright;
+    color: @cp-on-yellow;
     border-radius: 0;
   }
 }

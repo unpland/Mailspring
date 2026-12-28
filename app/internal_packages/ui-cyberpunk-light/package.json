@@ -1,0 +1,13 @@
+{
+  "name": "ui-cyberpunk-light",
+  "displayName": "Cyberpunk Light",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "Cyberpunk in daylight: the same wireframe interface in ink, red and cyan on pale steel",
+  "stylesOnboarding": true,
+  "license": "GPL-3.0",
+  "engines": {
+    "mailspring": "*"
+  },
+  "private": true
+}
