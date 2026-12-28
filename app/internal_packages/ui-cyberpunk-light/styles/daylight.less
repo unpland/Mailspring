@@ -1,0 +1,66 @@
+// The few rules a palette can't express. Mostly icons that the app turns white on a selected row or
+// a notification, where this theme's fill is pale.
+@import 'ui-variables';
+
+.list-item.focused,
+.list-item.selected {
+  div.personal-level-icon img,
+  .mail-label {
+    filter: none;
+  }
+}
+
+.notification img:not(.content-mask) {
+  filter: brightness(0) opacity(0.75);
+}
+
+// The status colors are darkened for text, which would leave these lamps looking switched off.
+body.platform-darwin:not(.is-blurred) .toolbar-window-controls button,
+body.platform-linux:not(.is-blurred) .toolbar-window-controls button {
+  &.close {
+    background-color: #ff4a42;
+  }
+  &.minimize {
+    background-color: #ffb02e;
+  }
+  &.maximize {
+    background-color: #1fc76a;
+  }
+}
+
+// Fading dark text on a pale fill costs it its contrast sooner than the reverse.
+.mailspring-calendar :is(.calendar-event, .month-view .month-view-event) {
+  .event-details,
+  .event-bar-time,
+  .event-bar-end-time {
+    opacity: 1;
+  }
+}
+.outline-view .item.empty-categories {
+  opacity: 0.95;
+}
+
+// The formatting bar and signature menu are panel-colored, and would show as white patches.
+body.window-type-composer .sheet {
+  background-color: @cp-panel;
+}
+
+// Frame gray would sit behind this one line of the panel.
+.event-panel .tokenizing-field .header-container {
+  background: transparent;
+}
+.preferences-wrap .container-keymaps .shortcut:hover .remove-shortcut {
+  opacity: 1;
+}
+
+// Initials are white on any hue. The shared filter dims them along with their tile, and dulls real
+// photos too, so only the tile is darkened here.
+.contact-list .contact-list-avatar,
+.contact-detail-column .contact-hero .contact-profile-photo .profile-photo {
+  filter: none;
+}
+.contact-list .contact-list-avatar,
+.contact-detail-column .contact-hero .contact-profile-photo .profile-photo .default-profile-image,
+.contact-profile-photo .profile-photo .default-profile-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+}

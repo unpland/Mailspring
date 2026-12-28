@@ -1,0 +1,71 @@
+// Every stylesheet in the app imports this file, so it holds variables only. LESS uses a variable's
+// last definition everywhere, so what is set here also reaches the styles shared with ui-cyberpunk.
+@import '../../ui-cyberpunk/styles/ui-variables';
+
+//=============================== Palette ==============================//
+// Names keep their role from ui-cyberpunk: `@cp-void` is the window's frame and wells, and
+// `@cp-red-line` the faintest line, though here one is a mid gray and the other a pale pink.
+
+// Surfaces: pale steel, with paper-white panels on top.
+@cp-void: #e2e7ea;
+@cp-bg: #eff2f4;
+@cp-panel: #fcfdfd;
+@cp-raised: #f9ebe9;
+@cp-hover: #f3dcd9;
+
+@cp-red: #c70b1a;
+@cp-red-mid: #d65550;
+@cp-red-dim: #dc8a86;
+@cp-red-line: #e3c4c3;
+
+// The neon lives in the fills. Lines and text on them are a cyan dark enough to read.
+@cp-cyan: #006672;
+@cp-cyan-mid: #1b93a1;
+@cp-cyan-dim: #63d3df;
+@cp-cyan-fill: #aef3fa;
+@cp-cyan-bright: #00424a;
+
+@cp-yellow: #f9e900;
+@cp-amber: #8a4b00;
+@cp-green: #007443;
+@cp-violet: #6237c4;
+
+@cp-text: #171d20;
+@cp-text-muted: #414d52;
+@cp-text-faint: #56636a;
+@cp-text-strong: #000000;
+@cp-on-bright: #ffffff;
+@cp-on-yellow: #171d20;
+
+//=========================== Dark or light ============================//
+
+@cp-scheme: light;
+@cp-glow: #ff8078;
+@cp-shadow: #8b989f;
+@cp-scanline: #7d8b92;
+@cp-amber-fill: #fdf0cf;
+@cp-dialog-fill: @cp-panel;
+@cp-well: @cp-panel;
+// Yellow alone disappears on white.
+@cp-star-line: #171d20;
+@cp-horizon: #ffd0cb;
+@cp-label-lightness: 30%;
+
+@cp-image-filter: none;
+@cp-screenshot-filter: none;
+@cp-screenshot-unfilter: none;
+@cp-art-filter: brightness(0) saturate(100%) invert(13%) sepia(88%) saturate(5200%)
+  hue-rotate(352deg) brightness(88%);
+
+@cp-fonts: '../../ui-cyberpunk/fonts';
+
+//========================= Mailspring's variables =====================//
+
+@gray-base: #0a0b0c;
+@gray-darker: #22282b;
+@gray-dark: #39434a;
+@gray: #56636a;
+@gray-light: #728087;
+
+@text-color-search-match: @cp-yellow;
+@text-color-search-current-match: #ffab3d;

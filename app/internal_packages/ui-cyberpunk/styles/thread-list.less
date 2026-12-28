@@ -3,9 +3,10 @@
 @import 'hud';
 
 // The row icons are background images with their own colors, so they are drawn here again.
-.row-icon(@color; @path; @solid: '') {
+.row-icon(@color; @path; @solid: ''; @fill: @color) {
   @c: escape('@{color}');
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='@{c}' stroke-width='2' stroke-linecap='square'><path d='@{path}'/><path d='@{solid}' fill='@{c}' stroke='none'/></svg>");
+  @f: escape('@{fill}');
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='@{c}' stroke-width='2' stroke-linecap='square'><path d='@{path}'/><path d='@{solid}' fill='@{f}' stroke='none'/></svg>");
 }
 @star: 'M12 3L14.6 9H21L16 13.2L18 20L12 16L6 20L8 13.2L3 9H9.4Z';
 
@@ -70,7 +71,7 @@
     }
     .subject {
       font-weight: 600;
-      color: #ffffff;
+      color: @cp-text-strong;
     }
     .snippet {
       color: @cp-text-muted;
@@ -95,7 +96,7 @@
       font-weight: 600;
     }
     .subject {
-      color: #ffffff;
+      color: @cp-text-strong;
       font-weight: 600;
     }
     .snippet {
@@ -123,7 +124,7 @@
     }
     &.thread-icon-star,
     &.thread-icon-star:hover {
-      .row-icon(@cp-yellow; @star; @star);
+      .row-icon(@cp-star-line; @star; @star; @cp-yellow);
       filter: none;
     }
     &.thread-icon-replied {
@@ -141,7 +142,7 @@
     .row-icon(@cp-red-mid; @star);
   }
   .list-item:hover .thread-icon-none:hover {
-    .row-icon(@cp-yellow; @star);
+    .row-icon(@cp-star-line; @star);
   }
 }
 

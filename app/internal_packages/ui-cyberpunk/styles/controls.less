@@ -8,7 +8,7 @@ body mailspring-workspace {
 
 ::selection {
   background: @cp-cyan-dim;
-  color: #ffffff;
+  color: @cp-text-strong;
 }
 
 // ============================
@@ -62,12 +62,12 @@ input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']) {
 
 input[type='checkbox'],
 input[type='radio'] {
-  color-scheme: dark;
+  color-scheme: @cp-scheme;
   accent-color: @cp-cyan;
 }
 
 select {
-  color-scheme: dark;
+  color-scheme: @cp-scheme;
 }
 
 // The app's own arrow is 8px wide and thins out to a dot. Its size, position
@@ -152,7 +152,7 @@ select {
   position: relative;
   line-height: 18px;
   border-radius: 0;
-  color: hsl(var(--label-hue), 85%, 70%) !important;
+  color: hsl(var(--label-hue), 85%, @cp-label-lightness) !important;
   background: transparent !important;
   box-shadow:
     inset 2px 0 0 currentColor,
@@ -184,5 +184,5 @@ select {
 .thread-icon:not(.thread-icon-unread):not(.thread-icon-star),
 img.content-dark,
 img.content-light {
-  filter: invert(100%);
+  filter: @cp-image-filter;
 }

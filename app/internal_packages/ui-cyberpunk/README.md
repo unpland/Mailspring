@@ -18,6 +18,8 @@ icons are original. Fonts: Rajdhani and Share Tech Mono, SIL Open Font License (
 
 ## Rules of thumb
 
+- `ui-cyberpunk-light` reuses all of these styles with its own values, so check changes in both. Colors
+  and filters that depend on a dark background belong in `styles/ui-variables.less`.
 - Red draws frames and labels. Cyan means selected, focused or editable. Green, amber and yellow
   are for status only.
 - Reading text is `@cp-text` in the regular face, never red and never uppercase.
