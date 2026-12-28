@@ -45,6 +45,8 @@ const isItemCollapsed = function (id: string) {
   }
 };
 
+const emptyGroupId = (accountId: string) => `Empty-${accountId}`;
+
 const toggleItemCollapsed = function (item: ISidebarItem) {
   if (!(item.children.length > 0)) {
     return;
@@ -238,6 +240,8 @@ export function createCategory(accountId: string, name: string, parentCategory?:
       accountId,
     })
   );
+  // New folders have no mail yet, so they show up in this group.
+  SidebarActions.setKeyCollapsed(emptyGroupId(accountId), false);
 }
 
 const onCreateChild = function (item: ISidebarItem, childName: string) {
@@ -377,6 +381,33 @@ export default class SidebarItem {
     }
     opts.contextMenuLabel = contextMenuLabel;
     return this.forPerspective(id, perspective, opts);
+  }
+
+  // Not a mailbox: clicking it, or dragging mail over it, only opens it.
+  static forEmptyCategories(
+    accountId: string,
+    children: ISidebarItem[],
+    isLabels: boolean
+  ): ISidebarItem {
+    const id = emptyGroupId(accountId);
+    const name = isLabels ? localized('Empty labels') : localized('Empty folders');
+    return {
+      id,
+      name,
+      contextMenuLabel: name,
+      className: 'empty-categories',
+      count: 0,
+      iconName: isLabels ? 'tag.png' : 'folder.png',
+      children,
+      perspective: null,
+      selected: false,
+      collapsed: isItemCollapsed(id),
+      counterStyle: undefined,
+      onCollapseToggled: toggleItemCollapsed,
+      onSelect: toggleItemCollapsed,
+      shouldAcceptDrop: () => true,
+      onDrop: () => {},
+    };
   }
 
   static forStarred(accountIds: string[], opts: Partial<ISidebarItem> = {}) {
