@@ -210,6 +210,9 @@
 @toolbar-background-color: darken(@white, 17.5%);
 // Between toolbar items, and between the outermost items and their column's edges.
 @toolbar-gap: 8px;
+// Search fields fill their column up to its last stretch, which stays empty to drag the window by.
+// In a column too narrow to spare it, the field takes the room.
+@toolbar-search-max-width: ~'max(200px, calc(100% - 96px))';
 // macOS only: the unified toolbar is taller and holds capsule-shaped buttons.
 @toolbar-height-darwin: 46px;
 @toolbar-btn-height-darwin: 30px;
