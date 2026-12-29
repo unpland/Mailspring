@@ -26,6 +26,12 @@ const buildDir = path.join(appDir, 'build');
 const outputDir = path.join(appDir, 'dist');
 const tmpdir = path.resolve(os.tmpdir(), 'nylas-build');
 const packageJSON = require(path.join(appDir, 'package.json'));
+
+// Set by .github/workflows/release-macos.yaml. Every release needs a version of its own, because
+// the updater installs whatever version the feed names when it differs from the running one.
+const releaseVersion = process.env.RELEASE_VERSION || packageJSON.version;
+const updateFeedURL = process.env.UPDATE_FEED_URL || '';
+
 const { compilerOptions } = require(path.join(appDir, 'tsconfig.json'));
 
 /**
@@ -175,12 +181,12 @@ function runCopyPlatformSpecificResources({ buildPath, platform }) {
   }
 }
 
-function runWriteCommitHashIntoPackage({ buildPath }) {
-  const commit = execSync('git rev-parse HEAD').toString();
+function runWriteBuildInfoIntoPackage({ buildPath }) {
+  const commitHash = execSync('git rev-parse HEAD').toString().substr(0, 8);
   const jsonPath = path.resolve(buildPath, 'package.json');
-  let jsonString = fs.readFileSync(jsonPath).toString();
-  jsonString = jsonString.replace('COMMIT_INSERTED_DURING_PACKAGING', commit.substr(0, 8));
-  fs.writeFileSync(jsonPath, jsonString);
+  const json = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  Object.assign(json, { commitHash, updateFeedURL, version: releaseVersion });
+  fs.writeFileSync(jsonPath, JSON.stringify(json, null, 2));
 }
 
 // For Electron versions that support the setuid sandbox on Linux, the
@@ -286,7 +292,7 @@ async function runUploadSourceMapsToSentry({ buildPath }) {
 function buildPackagerOptions() {
   // See: https://github.com/electron-userland/electron-packager/blob/master/usage.txt
   return {
-    appVersion: packageJSON.version,
+    appVersion: releaseVersion,
     platform,
     protocols: [
       // mailspring:// is left out so those links stay with an official Mailspring install.
@@ -444,7 +450,7 @@ function buildPackagerOptions() {
     appBundleId: packageJSON.macBundleId,
     afterCopy: [
       runCopyPlatformSpecificResources,
-      runWriteCommitHashIntoPackage,
+      runWriteBuildInfoIntoPackage,
       runUpdateSandboxHelperPermissions,
       runCopySymlinkedPackages,
       runTranspilers,
@@ -477,14 +483,17 @@ async function runPackager() {
 }
 
 // Packaging invalidates the signature Electron ships with. macOS ties keychain permissions to an
-// app's signature, so a build without a certificate still needs a valid one.
-async function signMacAppAdHoc() {
+// app's signature, so a build without a certificate still needs a valid one. Releases are signed
+// with our own certificate (MAC_SIGNING_IDENTITY, its SHA-1), because Squirrel.Mac only installs an
+// update signed with the same certificate as the running app.
+async function signMacAppWithoutApple() {
+  const identity = process.env.MAC_SIGNING_IDENTITY || '-';
   const appPath = path.join(
     outputDir,
     `${packageJSON.productName}-darwin-${arch}`,
     `${packageJSON.productName}.app`
   );
-  await spawn({ cmd: 'codesign', args: ['--force', '--deep', '--sign', '-', appPath] });
+  await spawn({ cmd: 'codesign', args: ['--force', '--deep', '--sign', identity, appPath] });
   await spawn({ cmd: 'codesign', args: ['--verify', '--deep', '--strict', appPath] });
 }
 
@@ -589,7 +598,7 @@ async function main() {
   await runPackager();
 
   if (platform === 'darwin' && !process.env.SIGN_BUILD) {
-    await signMacAppAdHoc();
+    await signMacAppWithoutApple();
   }
 
   if (process.argv.includes('--skip-installers')) {
