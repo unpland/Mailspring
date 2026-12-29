@@ -37,6 +37,7 @@ const { app, dialog, session, protocol } = require('electron');
 const path = require('path');
 const { developerToolsAvailable } = require('../developer-tools');
 const { claimSingleInstance } = require('./single-instance');
+const { installWindowDragFix } = require('./window-drag');
 const {
   SHARED_PROFILE_NAME,
   databaseIsTooNew,
@@ -439,6 +440,8 @@ const start = () => {
   app.on('ready', () => {
     app.removeListener('open-file', onOpenFileBeforeReady);
     app.removeListener('open-url', onOpenUrlBeforeReady);
+
+    installWindowDragFix(options.resourcePath, process.resourcesPath);
 
     // Remove the Origin header for Microsoft OAuth requests. Native fetch in Electron
     // adds an Origin header which causes AADSTS90023 errors because Microsoft treats

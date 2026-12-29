@@ -148,6 +148,18 @@ body.is-blurred {
   .item-spacer {
     -webkit-app-region: drag;
   }
+  // These wrappers are taller than their controls, so only the controls opt out of dragging.
+  .item-container > .message-toolbar-items,
+  .item-container > .contact-search,
+  .toolbar-ContactsDetail > .item-container > div {
+    -webkit-app-region: drag;
+
+    .button-group,
+    .btn,
+    .contact-search-bar {
+      -webkit-app-region: no-drag;
+    }
+  }
 
   .item-compose {
     order: 101;

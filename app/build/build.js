@@ -144,6 +144,18 @@ async function buildFMHelper() {
   if (!fs.existsSync(fmHelperPath)) throw new Error(`mailspring-fm not found at ${fmHelperPath}`);
 }
 
+// Set by buildWindowDragAddon on Mac builds; ships and is signed like the helper above.
+let windowDragAddonPath = null;
+
+/** Builds the addon that keeps the window draggable right after a click (src/browser/window-drag.js). */
+async function buildWindowDragAddon() {
+  if (process.platform !== 'darwin') return;
+  const dir = path.resolve(appDir, 'native', 'window-drag');
+  console.log('---> Building window-drag');
+  await spawn({ cmd: path.join(dir, 'build.sh'), args: [arch === 'x64' ? 'x86_64' : arch] });
+  windowDragAddonPath = path.join(dir, 'build', 'window-drag.node');
+}
+
 function resolveRealSymlinkPaths() {
   console.log('---> Resolving symlinks');
   const dirs = ['internal_packages', 'src', 'spec', 'node_modules'];
@@ -336,7 +348,7 @@ function buildPackagerOptions() {
       /^\/dist.*/,
       /^\/docs.*/,
       /^\/docs_src.*/,
-      // The Swift helper's sources and build products; the binary ships as an extraResource.
+      // The native helpers' sources and build products; the binaries ship as extraResources.
       /^\/native.*/,
       /^\/script.*/,
       /^\/spec.*/,
@@ -429,8 +441,11 @@ function buildPackagerOptions() {
     extendInfo: path.resolve(appDir, 'build', 'resources', 'mac', 'extra.plist'),
     extraResource:
       platform === 'darwin'
-        ? [path.resolve(appDir, 'build', 'resources', 'mac', 'new-mail.mp3'), fmHelperPath]
-            .filter(Boolean)
+        ? [
+            path.resolve(appDir, 'build', 'resources', 'mac', 'new-mail.mp3'),
+            fmHelperPath,
+            windowDragAddonPath,
+          ].filter(Boolean)
         : undefined,
     appBundleId: packageJSON.macBundleId,
     afterCopy: [
@@ -446,6 +461,7 @@ function buildPackagerOptions() {
 
 async function runPackager() {
   await buildFMHelper();
+  await buildWindowDragAddon();
   const opts = buildPackagerOptions();
   console.log('---> Running packager with options:');
   console.log(util.inspect(opts, true, 7, true));
