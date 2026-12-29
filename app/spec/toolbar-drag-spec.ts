@@ -35,6 +35,8 @@ describe('beginToolbarDrag', function () {
 
   afterEach(() => {
     window.dispatchEvent(new MouseEvent('mouseup'));
+    // Timers are faked in specs. A drag's click guard would otherwise swallow a later spec's click.
+    advanceClock(1);
     bar.remove();
   });
 
