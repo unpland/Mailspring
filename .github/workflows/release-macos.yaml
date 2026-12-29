@@ -1,0 +1,80 @@
+name: Release Mailspring Cyberpunk
+
+# Every merge to master becomes a release that installed copies offer to install.
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md', 'docs/**', '.claude/**', 'app/spec/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer merge waits for the running release, so that "latest" always ends up on the newest build.
+concurrency:
+  group: release-macos
+
+jobs:
+  release:
+    # Forks of this repository have neither the certificate nor the installed copies.
+    if: github.repository == 'unpland/mailspring' && github.ref == 'refs/heads/master'
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Import the signing certificate
+        env:
+          CERTIFICATE_P12: ${{ secrets.MAC_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+        run: |
+          if [ -z "$CERTIFICATE_P12" ]; then
+            echo "::error::The MAC_CERTIFICATE_P12 secret is missing. See docs/releasing.md."
+            exit 1
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password=$(openssl rand -hex 16)
+          echo "$CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -t 7200 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" \
+            -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          # Without -v, which hides certificates that Apple didn't issue.
+          identity=$(security find-identity -p codesigning "$keychain" | grep -oE '[0-9A-F]{40}' | head -1)
+          test -n "$identity"
+          echo "MAC_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the sync engine against the shared profile's database version
+        run: node scripts/check-engine-database-version.js
+
+      - name: Build
+        env:
+          UPDATE_FEED_URL: https://github.com/${{ github.repository }}/releases/latest/download/releases.json
+        run: |
+          version="$(node -p "require('./app/package.json').version")-$GITHUB_RUN_NUMBER"
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
+          RELEASE_VERSION="$version" npm run build
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="cyberpunk-$RELEASE_VERSION"
+          mkdir release
+          mv "app/dist/Mailspring Cyberpunk.zip" release/Mailspring-Cyberpunk.zip
+          node scripts/write-update-feed.js "$RELEASE_VERSION" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Mailspring-Cyberpunk.zip" \
+            > release/releases.json
+          gh release create "$tag" release/* --target "$GITHUB_SHA" --latest \
+            --title "Mailspring Cyberpunk $RELEASE_VERSION" --generate-notes

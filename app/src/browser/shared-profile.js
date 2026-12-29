@@ -16,17 +16,14 @@ const DATABASE_VERSION = 17;
 // Offset of `user_version` in a SQLite file: https://www.sqlite.org/fileformat.html#user_version_number
 const USER_VERSION_OFFSET = 60;
 
-/**
- * True when a newer Mailspring has upgraded the shared mail database past what this build knows.
- * Databases are never downgraded, so opening it could fail or write rows the newer app can't use.
- */
-function databaseIsTooNew(configDirPath) {
+// The schema version of the mail database in a profile, or null when it has none.
+function readDatabaseVersion(configDirPath) {
   const header = Buffer.alloc(USER_VERSION_OFFSET + 4);
   let file;
   try {
     file = fs.openSync(path.join(configDirPath, 'edgehill.db'), 'r');
   } catch (err) {
-    if (err.code === 'ENOENT') return false;
+    if (err.code === 'ENOENT') return null;
     throw err;
   }
   try {
@@ -34,7 +31,15 @@ function databaseIsTooNew(configDirPath) {
   } finally {
     fs.closeSync(file);
   }
-  return header.readUInt32BE(USER_VERSION_OFFSET) > DATABASE_VERSION;
+  return header.readUInt32BE(USER_VERSION_OFFSET);
+}
+
+/**
+ * True when a newer Mailspring has upgraded the shared mail database past what this build knows.
+ * Databases are never downgraded, so opening it could fail or write rows the newer app can't use.
+ */
+function databaseIsTooNew(configDirPath) {
+  return readDatabaseVersion(configDirPath) > DATABASE_VERSION;
 }
 
 // The executable of a running process, or null.
@@ -72,6 +77,7 @@ function officialAppHasProfileOpen(configDirPath, ownExecutable = process.execPa
 module.exports = {
   SHARED_PROFILE_NAME,
   DATABASE_VERSION,
+  readDatabaseVersion,
   databaseIsTooNew,
   officialAppHasProfileOpen,
 };

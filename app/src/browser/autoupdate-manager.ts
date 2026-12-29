@@ -2,7 +2,6 @@
 import { dialog, nativeImage } from 'electron';
 import { EventEmitter } from 'events';
 import path from 'path';
-import os from 'os';
 import fs from 'fs';
 import { localized } from '../intl';
 
@@ -15,83 +14,43 @@ const UpdateAvailableState = 'update-available';
 const NoUpdateAvailableState = 'no-update-available';
 const UnsupportedState = 'unsupported';
 const ErrorState = 'error';
-const preferredChannel = 'stable';
 
-// The update server offers official Mailspring releases, not builds of this fork. A constant rather
-// than the `core.updates` preference, because the official app shares our settings.
-const CAN_UPDATE = false;
+// Written into package.json by our release workflow and empty in every other build. A local build is
+// not signed with the release certificate, so Squirrel.Mac would reject each update it downloads.
+// The official update server is never used: it would replace this app with official Mailspring.
+const { updateFeedURL } = require('../../package.json');
 
 export default class AutoUpdateManager extends EventEmitter {
   state = IdleState;
   version: string;
   config: import('../config').default;
   specMode: boolean;
-  preferredChannel: string;
   feedURL: string;
   releaseNotes: string;
   releaseVersion: string;
 
-  constructor(version: string, config: import('../config').default, specMode: boolean) {
+  constructor(
+    version: string,
+    config: import('../config').default,
+    specMode: boolean,
+    feedURL: string = updateFeedURL
+  ) {
     super();
 
     this.version = version;
     this.config = config;
     this.specMode = specMode;
-    this.preferredChannel = preferredChannel;
-
-    this.updateFeedURL();
-    this.config.onDidChange('identity.id', this.updateFeedURL);
+    this.feedURL = feedURL;
 
     setTimeout(() => this.setupAutoUpdater(), 0);
   }
 
-  updateFeedURL = () => {
-    const params = {
-      platform: process.platform,
-      arch: process.arch,
-      version: this.version,
-      id: this.config.get('identity.id') || 'anonymous',
-      channel: this.preferredChannel,
-    };
-
-    // If we're on the x64 Mac build, but the machine has an Apple-branded
-    // processor, switch the user to the arm64 build.
-    if (params.platform === 'darwin' && process.arch === 'x64') {
-      const cpus = os.cpus();
-      if (cpus.length && cpus[0].model.startsWith('Apple ')) {
-        params.arch = 'arm64';
-      }
-    }
-
-    let host = `updates.getmailspring.com`;
-    if (this.config.get('env') === 'staging') {
-      host = `updates-staging.getmailspring.com`;
-    }
-
-    // osVersion lets the server hold back releases this OS can't run (#3074). Squirrel.Windows
-    // can't take query params (Squirrel/Squirrel.Windows#132), but Update.exe is only ever
-    // handed the release directory from the response, never this URL.
-    const osVersion = encodeURIComponent(process.getSystemVersion());
-    this.feedURL = `https://${host}/check/${params.platform}/${params.arch}/${params.version}/${params.id}/${params.channel}?osVersion=${osVersion}`;
-    if (autoUpdater) {
-      autoUpdater.setFeedURL(this.feedURL);
-    }
-  };
-
   setupAutoUpdater() {
-    if (!CAN_UPDATE) {
+    if (process.platform !== 'darwin' || !this.feedURL) {
       this.setState(UnsupportedState);
       return;
     }
-    if (process.platform === 'win32') {
-      const Impl = require('./autoupdate-impl-win32').default;
-      autoUpdater = new Impl();
-    } else if (process.platform === 'linux') {
-      const Impl = require('./autoupdate-impl-base').default;
-      autoUpdater = new Impl();
-    } else {
-      autoUpdater = require('electron').autoUpdater;
-    }
+    autoUpdater = require('electron').autoUpdater;
 
     autoUpdater.on('error', (error) => {
       if (this.specMode) return;
@@ -99,7 +58,7 @@ export default class AutoUpdateManager extends EventEmitter {
       this.setState(ErrorState);
     });
 
-    autoUpdater.setFeedURL(this.feedURL);
+    autoUpdater.setFeedURL({ url: this.feedURL, serverType: 'json' });
 
     autoUpdater.on('checking-for-update', () => {
       this.setState(CheckingState);
@@ -122,11 +81,6 @@ export default class AutoUpdateManager extends EventEmitter {
         this.emitUpdateAvailableEvent();
       }
     );
-
-    if (autoUpdater.supportsUpdates && !autoUpdater.supportsUpdates()) {
-      this.setState(UnsupportedState);
-      return;
-    }
 
     this.checkAutomatically();
     setInterval(this.checkAutomatically, 1000 * 60 * 30);
@@ -175,8 +129,7 @@ export default class AutoUpdateManager extends EventEmitter {
   }
 
   check({ hidePopups }: { hidePopups?: boolean } = {}) {
-    if (!CAN_UPDATE) return;
-    this.updateFeedURL();
+    if (!autoUpdater) return;
     if (!hidePopups) {
       autoUpdater.once('update-not-available', this.onUpdateNotAvailable);
       autoUpdater.once('error', this.onUpdateError);
